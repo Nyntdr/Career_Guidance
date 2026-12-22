@@ -20,44 +20,43 @@ function scoreColor(score) {
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                    Recommended Jobs
-                </h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Jobs matched to your skills — {{ stats.skillsAssessed }} skills assessed, {{ stats.totalJobs }} postings open
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Explore</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">Recommended jobs</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                    Jobs matched to your skills — {{ stats.skillsAssessed }} skills assessed, {{ stats.totalJobs }} postings open.
                 </p>
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                 <div class="grid gap-4 sm:grid-cols-4">
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Skills assessed</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.skillsAssessed }}</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Job postings</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.totalJobs }}</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Matched jobs</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.matchedJobs }}</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Best match</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.topScore }}%</p>
                     </div>
                 </div>
 
                 <div v-if="stats.skillsAssessed === 0" class="grid gap-4 sm:grid-cols-4">
-                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <div class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
                         <div class="mt-2 h-8 w-16 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
                     </div>
                 </div>
 
-                <div v-if="stats.skillsAssessed === 0" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
+                <div v-if="stats.skillsAssessed === 0" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add skills to your profile to get job matches</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Head to your profile to assess your current skills and unlock personalized job recommendations.</p>
                     <Link :href="route('profile.edit')" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
@@ -68,7 +67,7 @@ function scoreColor(score) {
                     </Link>
                 </div>
 
-                <div v-else-if="jobs.length === 0" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
+                <div v-else-if="jobs.length === 0" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
                     <p class="text-sm text-gray-500 dark:text-gray-400">No job matches found yet. New postings appear here as they come in.</p>
                 </div>
 
@@ -76,7 +75,7 @@ function scoreColor(score) {
                     <div
                         v-for="job in jobs"
                         :key="job.id"
-                        class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
                     >
                         <div class="flex items-start justify-between gap-4">
                             <div>

@@ -118,16 +118,15 @@ function formatCost(cost) {
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                    Skill Development Roadmap
-                </h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Persisted skill gaps, recommended resources, and your progress
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Your roadmap</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">Skill development roadmap</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                    Turn your skill gaps into a step-by-step plan with resources and progress you can track.
                 </p>
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Role Switcher Tabs -->
                 <div v-if="assessments.length" class="flex flex-wrap items-center gap-2 border-b border-gray-200 dark:border-gray-700 pb-4">
@@ -155,7 +154,7 @@ function formatCost(cost) {
                 </div>
 
                 <!-- Empty state: run an assessment -->
-                <div v-if="!hasAssessment" class="mx-auto max-w-xl rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
+                <div v-if="!hasAssessment" class="mx-auto max-w-xl rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
                     <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900/40">
                         <svg class="h-8 w-8 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -208,24 +207,24 @@ function formatCost(cost) {
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                        <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Readiness</p>
                             <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.readiness }}%</p>
                             <p v-if="stats.targetRole" class="mt-1 truncate text-xs text-gray-500 dark:text-gray-400">for {{ stats.targetRole }}</p>
                         </div>
-                        <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Open gaps</p>
                             <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.gapCount }}</p>
                         </div>
-                        <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">In progress</p>
                             <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.inProgress }}</p>
                         </div>
-                        <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Completed</p>
                             <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.completed }}</p>
                         </div>
-                        <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
+                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
                             <p class="flex-1 text-sm font-medium text-indigo-600 dark:text-indigo-400">Re-run assessment</p>
                             <label class="mt-2 block text-xs text-gray-500 dark:text-gray-400" for="rerun_target_role">
                                 Target career role
@@ -252,7 +251,7 @@ function formatCost(cost) {
                         <div
                             v-for="item in items"
                             :key="item.id"
-                            class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                            class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
                             :class="{ 'opacity-60': statusOf(item) === 'completed' }"
                         >
                             <div class="flex flex-wrap items-start justify-between gap-4">
@@ -322,7 +321,7 @@ function formatCost(cost) {
                         </div>
                     </div>
 
-                    <div v-else class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
+                    <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
                         <p class="text-sm text-gray-500 dark:text-gray-400">No skill gaps found for your target. Great job!</p>
                         <Link :href="route('careers.index')" class="mt-3 inline-block text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
                             Explore other careers

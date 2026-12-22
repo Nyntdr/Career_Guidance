@@ -126,10 +126,10 @@ function currentYear() {
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Upload / paste -->
-                <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add a resume</h3>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                         Upload a <span class="font-medium">.txt, .pdf, or .docx</span> file or paste raw text. We'll split it into sections and extract skills automatically.
@@ -208,7 +208,7 @@ function currentYear() {
                     <div
                         v-for="resume in resumes"
                         :key="resume.id"
-                        class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
                     >
                         <div class="flex flex-wrap items-start justify-between gap-4">
                             <div>
@@ -345,7 +345,7 @@ function currentYear() {
                     </div>
                 </div>
 
-                <div v-else class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
+                <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                         No resumes yet. Upload your first one above to see parsed sections and skills, then run an ATS scan against a job posting.
                     </p>

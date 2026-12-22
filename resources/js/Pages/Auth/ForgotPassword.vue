@@ -2,10 +2,9 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import useFormValidation, { validation as rules } from '@/composables/useFormValidation';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const { validate } = useFormValidation();
 
@@ -32,46 +31,50 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Forgot Password" />
+        <Head title="Forgot password" />
 
-        <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-            Forgot your password? No problem. Just let us know your email
-            address and we will email you a password reset link that will allow
-            you to choose a new one.
+        <div class="mb-8">
+            <p class="eyebrow">Password reset</p>
+            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Forgot your password?</h1>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                No problem. Enter your email and we'll send you a link to choose a new password.
+            </p>
         </div>
 
-        <div
-            v-if="status"
-            class="mb-4 text-sm font-medium text-green-600 dark:text-green-300"
-        >
+        <div v-if="status" class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
             {{ status }}
         </div>
 
-        <form @submit.prevent="submit">
+        <form class="space-y-5" @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
-
+                <InputLabel for="email" value="Email address" />
                 <TextInput
                     id="email"
-                    type="email"
-                    class="mt-1 block w-full"
                     v-model="form.email"
+                    type="email"
+                    class="mt-1.5 block w-full"
                     required
                     autofocus
                     autocomplete="username"
+                    placeholder="you@example.com"
                 />
-
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Email Password Reset Link
-                </PrimaryButton>
-            </div>
+            <button
+                type="submit"
+                class="btn btn-primary w-full"
+                :class="{ 'opacity-60 pointer-events-none': form.processing }"
+                :disabled="form.processing"
+            >
+                Email password reset link
+            </button>
         </form>
+
+        <p class="mt-8 text-center text-sm text-slate-600">
+            <Link :href="route('login')" class="font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
+                Back to log in
+            </Link>
+        </p>
     </GuestLayout>
 </template>

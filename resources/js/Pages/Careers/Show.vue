@@ -91,10 +91,10 @@ function proficiencyLabel(level) {
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <div class="grid gap-6 lg:grid-cols-3">
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm lg:col-span-2">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm lg:col-span-2">
                         <div class="flex flex-wrap items-center gap-2">
                             <span
                                 class="rounded-full px-3 py-1 text-xs font-medium"
@@ -126,7 +126,7 @@ function proficiencyLabel(level) {
                         </div>
                     </div>
 
-                    <div v-if="relatedRoles.length" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div v-if="relatedRoles.length" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Explore other careers</h3>
                         <ul class="mt-4 space-y-3">
                             <li v-for="r in relatedRoles" :key="r.id">
@@ -142,7 +142,7 @@ function proficiencyLabel(level) {
                 </div>
 
                 <div class="grid gap-6 lg:grid-cols-2">
-                    <div v-if="skillsByImportance.essential.length" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div v-if="skillsByImportance.essential.length" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Essential skills</h3>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Required to succeed in this role</p>
                         <ul class="mt-4 space-y-2">
@@ -155,7 +155,7 @@ function proficiencyLabel(level) {
                         </ul>
                     </div>
 
-                    <div v-if="skillsByImportance.preferred.length" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div v-if="skillsByImportance.preferred.length" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Preferred skills</h3>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Valuable differentiators</p>
                         <ul class="mt-4 space-y-2">
@@ -170,7 +170,7 @@ function proficiencyLabel(level) {
                 </div>
 
                 <div class="grid gap-6 lg:grid-cols-2">
-                    <div v-if="outgoingPaths.length" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div v-if="outgoingPaths.length" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Pathways from this role</h3>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Typical next steps after {{ role.title }}</p>
                         <template v-if="outgoingPaths.length">
@@ -191,7 +191,7 @@ function proficiencyLabel(level) {
                         <p v-else class="mt-4 text-sm text-gray-400 dark:text-gray-500">No defined pathways from this role yet.</p>
                     </div>
 
-                    <div v-if="incomingPaths.length" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div v-if="incomingPaths.length" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Roles leading to this role</h3>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">How professionals typically reach {{ role.title }}</p>
                         <template v-if="incomingPaths.length">

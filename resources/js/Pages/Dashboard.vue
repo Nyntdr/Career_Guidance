@@ -78,42 +78,43 @@ const interests = computed(() => {
 
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                    Dashboard
-                </h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Welcome back, {{ userName }} — here's your career guidance overview
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Your workspace</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">
+                    Welcome back, {{ userName }}
+                </h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                    Here's your career guidance overview — matches, gaps, and your next steps in one place.
                 </p>
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Stats -->
                 <div v-if="hasData" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Career paths</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.careerPaths }}+</p>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Matched to your profile</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Avg. compatibility</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.avgCompatibility }}%</p>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Across top matches</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Skills assessed</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.skillsAssessed }}</p>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">From your profile</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Roadmap steps</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.roadmapSteps }}</p>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">In your action plan</p>
                     </div>
                 </div>
                 <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <div class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
                         <div class="mt-2 h-8 w-16 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
                         <div class="mt-1 h-2 w-20 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
@@ -121,7 +122,7 @@ const interests = computed(() => {
                 </div>
 
                 <!-- Empty State (no data at all) -->
-                <div v-if="!hasData" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
+                <div v-if="!hasData" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
                     <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900/40">
                         <svg class="h-8 w-8 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -144,33 +145,33 @@ const interests = computed(() => {
                 <div v-if="hasData" class="grid gap-8 lg:grid-cols-3">
                     <!-- Top Match -->
                     <div class="lg:col-span-2">
-                        <div v-if="topMatch" class="overflow-hidden rounded-2xl border border-indigo-100 dark:border-indigo-800 bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-white shadow-lg">
-                            <p class="text-sm font-medium text-indigo-200">Top career match</p>
-                            <h3 class="mt-2 text-3xl font-bold">{{ topMatch.title }}</h3>
+                        <div v-if="topMatch" class="overflow-hidden rounded-2xl border border-indigo-200 bg-indigo-700 p-6 text-white shadow-sm dark:border-indigo-800 dark:bg-indigo-900">
+                            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-200">Top career match</p>
+                            <h3 class="mt-3 text-3xl font-bold tracking-tight">{{ topMatch.title }}</h3>
                             <p class="mt-3 text-sm leading-relaxed text-indigo-100">
                                 {{ topMatch.description }}
                             </p>
 
-                            <div class="mt-5">
+                            <div class="mt-6">
                                 <div class="flex items-center justify-between text-sm">
-                                    <span class="text-indigo-200">Compatibility</span>
-                                    <span class="font-semibold">{{ topMatch.compatibility }}%</span>
+                                    <span class="text-indigo-100">Compatibility</span>
+                                    <span class="font-semibold tabular-nums">{{ topMatch.compatibility }}%</span>
                                 </div>
-                                <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-white/20">
+                                <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-indigo-950/30">
                                     <div
-                                        class="h-full rounded-full bg-gradient-to-r from-violet-300 to-indigo-200 transition-all"
+                                        class="h-full rounded-full bg-white transition-all"
                                         :style="{ width: `${topMatch.compatibility}%` }"
                                     />
                                 </div>
                             </div>
 
                             <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                                <div class="rounded-xl bg-white/10 p-4">
-                                    <p class="text-xs text-indigo-200">Salary range</p>
+                                <div class="rounded-xl border border-indigo-400/30 bg-indigo-800/60 p-4 dark:bg-indigo-950/30">
+                                    <p class="text-xs font-medium text-indigo-200">Salary range</p>
                                     <p class="mt-1 font-semibold">{{ topMatch.salaryRange }}</p>
                                 </div>
-                                <div class="rounded-xl bg-white/10 p-4">
-                                    <p class="text-xs text-indigo-200">Job outlook</p>
+                                <div class="rounded-xl border border-indigo-400/30 bg-indigo-800/60 p-4 dark:bg-indigo-950/30">
+                                    <p class="text-xs font-medium text-indigo-200">Job outlook</p>
                                     <p class="mt-1 font-semibold">{{ topMatch.growth }}</p>
                                 </div>
                             </div>
@@ -216,7 +217,7 @@ const interests = computed(() => {
                                 <div
                                     v-for="match in careerMatches"
                                     :key="match.title"
-                                    class="flex items-center gap-4 rounded-xl border border-gray-100 dark:border-gray-700 p-4 transition hover:border-indigo-200 dark:hover:border-indigo-700 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20"
+                                    class="flex items-center gap-4 rounded-xl border border-gray-100 dark:border-gray-700 p-4 transition hover:border-indigo-300 dark:hover:border-indigo-600 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20"
                                 >
                                     <div
                                         class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-sm font-bold text-indigo-700 dark:text-indigo-300"
@@ -230,7 +231,7 @@ const interests = computed(() => {
                                     <div class="hidden w-32 sm:block">
                                         <div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700">
                                             <div
-                                                class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-violet-500"
+                                                class="h-full rounded-full bg-indigo-600"
                                                 :style="{ width: `${match.score}%` }"
                                             />
                                         </div>

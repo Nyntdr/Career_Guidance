@@ -2,7 +2,6 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import useFormValidation, { validation as rules } from '@/composables/useFormValidation';
 import { Head, useForm } from '@inertiajs/vue3';
@@ -44,69 +43,67 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Reset Password" />
+        <Head title="Reset password" />
 
-        <form @submit.prevent="submit">
+        <div class="mb-8">
+            <p class="eyebrow">Password reset</p>
+            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Choose a new password</h1>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Enter your new password below to regain access to your account.
+            </p>
+        </div>
+
+        <form class="space-y-5" @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
-
+                <InputLabel for="email" value="Email address" />
                 <TextInput
                     id="email"
-                    type="email"
-                    class="mt-1 block w-full"
                     v-model="form.email"
+                    type="email"
+                    class="mt-1.5 block w-full"
                     required
                     autofocus
                     autocomplete="username"
                 />
-
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
-
+            <div>
+                <InputLabel for="password" value="New password" />
                 <TextInput
                     id="password"
-                    type="password"
-                    class="mt-1 block w-full"
                     v-model="form.password"
+                    type="password"
+                    class="mt-1.5 block w-full"
                     required
                     autocomplete="new-password"
+                    placeholder="Create a strong password"
                 />
-
                 <InputError class="mt-2" :message="form.errors.password" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel
-                    for="password_confirmation"
-                    value="Confirm Password"
-                />
-
+            <div>
+                <InputLabel for="password_confirmation" value="Confirm new password" />
                 <TextInput
                     id="password_confirmation"
-                    type="password"
-                    class="mt-1 block w-full"
                     v-model="form.password_confirmation"
+                    type="password"
+                    class="mt-1.5 block w-full"
                     required
                     autocomplete="new-password"
+                    placeholder="Re-enter your new password"
                 />
-
-                <InputError
-                    class="mt-2"
-                    :message="form.errors.password_confirmation"
-                />
+                <InputError class="mt-2" :message="form.errors.password_confirmation" />
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Reset Password
-                </PrimaryButton>
-            </div>
+            <button
+                type="submit"
+                class="btn btn-primary w-full"
+                :class="{ 'opacity-60 pointer-events-none': form.processing }"
+                :disabled="form.processing"
+            >
+                Reset password
+            </button>
         </form>
     </GuestLayout>
 </template>

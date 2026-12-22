@@ -56,7 +56,7 @@ const visibleCount = computed(() => Object.values(groupedSkills.value).flat().le
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <TextInput v-model="search" type="search" placeholder="Search skills..." class="w-full max-w-md" />
@@ -91,7 +91,7 @@ const visibleCount = computed(() => Object.values(groupedSkills.value).flat().le
                             <div
                                 v-for="skill in list"
                                 :key="skill.id"
-                                class="rounded-xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 shadow-sm"
+                                class="rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 shadow-sm"
                             >
                                 <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ skill.name }}</p>
                             </div>
@@ -99,7 +99,7 @@ const visibleCount = computed(() => Object.values(groupedSkills.value).flat().le
                     </div>
                 </div>
 
-                <div v-else class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
+                <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
                     <p class="text-sm text-gray-500 dark:text-gray-400">No skills match your search.</p>
                 </div>
             </div>

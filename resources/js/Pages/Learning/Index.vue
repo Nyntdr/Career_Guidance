@@ -56,7 +56,7 @@ function formatCost(cost) {
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <TextInput v-model="search" type="search" placeholder="Search resources..." class="w-full max-w-md" />
@@ -85,7 +85,7 @@ function formatCost(cost) {
                     <div
                         v-for="resource in resources.data"
                         :key="resource.id"
-                        class="flex flex-col rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="flex flex-col rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
                     >
                         <div class="flex items-start justify-between gap-3">
                             <span
@@ -136,7 +136,7 @@ function formatCost(cost) {
                     </div>
                 </div>
 
-                <div v-else class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
+                <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
                     <p class="text-sm text-gray-500 dark:text-gray-400">No learning resources found.</p>
                 </div>
 

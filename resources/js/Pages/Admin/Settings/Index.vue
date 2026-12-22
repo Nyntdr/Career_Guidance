@@ -99,14 +99,14 @@ function submit() {
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <form @submit.prevent="submit" class="space-y-6">
                     <div
                         v-for="group in groups"
                         :key="group"
                         v-show="keysFor(group).length"
-                        class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
                     >
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ group }}</h3>
 

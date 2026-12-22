@@ -117,18 +117,17 @@ function formatGenerated(value) {
         <template #header>
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                        Career Recommendations
-                    </h2>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                        Personalized roles ranked for your skills and career goals
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Your plan</p>
+                    <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">Career recommendations</h1>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                        Personalized roles ranked for your skills and career goals.
                     </p>
                 </div>
                 <button
                     type="button"
                     @click="regenerate"
                     :disabled="regenerating || generatingId !== null"
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors"
+                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
                 >
                     <SpinnerIcon v-if="regenerating" size="h-4 w-4" />
                     <svg v-else class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,28 +138,28 @@ function formatGenerated(value) {
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                 <div class="grid gap-4 sm:grid-cols-4" :class="{ 'opacity-60 transition-opacity': regenerating }">
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Skills assessed</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.skillsAssessed }}</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Recommendations</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.recommendations }}</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Best match</p>
                         <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.topMatch }}%</p>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Last generated</p>
                         <p class="mt-2 text-sm font-semibold text-gray-900 dark:text-gray-100">{{ formatGenerated(stats.generatedAt) }}</p>
                     </div>
                 </div>
 
-                <div v-if="stats.skillsAssessed > 0" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-indigo-50/60 dark:bg-gray-800 p-4">
+                <div v-if="stats.skillsAssessed > 0" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-indigo-50/40 dark:bg-gray-800 p-4">
                     <div class="flex items-start gap-3">
                         <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-500 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -178,13 +177,13 @@ function formatGenerated(value) {
                 </div>
 
                 <div v-if="stats.skillsAssessed === 0" class="grid gap-4 sm:grid-cols-4">
-                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <div class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
                         <div class="mt-2 h-8 w-16 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
                     </div>
                 </div>
 
-                <div v-if="stats.skillsAssessed === 0" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
+                <div v-if="stats.skillsAssessed === 0" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add skills to unlock personalized recommendations</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">We rank career roles by your current skill set and career goals.</p>
                     <Link :href="route('profile.edit')" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
@@ -197,7 +196,7 @@ function formatGenerated(value) {
 
                 <div v-else-if="!recommendations.length" class="space-y-4">
                     <div class="grid gap-4 sm:grid-cols-3">
-                        <div v-for="n in 3" :key="n" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                        <div v-for="n in 3" :key="n" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                             <div class="flex items-start justify-between gap-4">
                                 <div class="space-y-3">
                                     <div class="h-4 w-32 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
@@ -224,7 +223,7 @@ function formatGenerated(value) {
                     <div
                         v-for="rec in recommendations"
                         :key="rec.id"
-                        class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
                     >
                         <div class="flex items-start justify-between gap-4">
                             <div>

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+import BrandMark from '@/Components/Landing/BrandMark.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import FlashMessage from '@/Components/FlashMessage.vue';
@@ -35,115 +35,75 @@ const icons = {
 const navSections = computed(() => {
     if (role.value === 'admin') {
         return [
-            {
-                heading: 'Overview',
-                links: [
-                    { route: 'admin.dashboard', label: 'Dashboard', icon: 'dashboard' },
-                    { route: 'admin.reports', label: 'Reports', icon: 'reports' },
-                ],
-            },
-            {
-                heading: 'People',
-                links: [
-                    { route: 'admin.users.index', label: 'Users', icon: 'users' },
-                ],
-            },
-            {
-                heading: 'Catalog',
-                links: [
-                    { route: 'admin.career-roles.index', label: 'Career Roles', icon: 'career-roles' },
-                    { route: 'admin.job-postings.index', label: 'Job Postings', icon: 'jobs' },
-                    { route: 'admin.learning-resources.index', label: 'Learning Resources', icon: 'learning' },
-                    { route: 'admin.skill-categories.index', label: 'Skill Categories', icon: 'categories' },
-                    { route: 'admin.skills.index', label: 'Skills', icon: 'skills' },
-                ],
-            },
-            {
-                heading: 'Settings',
-                links: [
-                    { route: 'admin.settings.index', label: 'Settings', icon: 'settings' },
-                ],
-            },
+            { heading: 'Overview', links: [
+                { route: 'admin.dashboard', label: 'Dashboard', icon: 'dashboard' },
+                { route: 'admin.reports', label: 'Reports', icon: 'reports' },
+            ]},
+            { heading: 'People', links: [
+                { route: 'admin.users.index', label: 'Users', icon: 'users' },
+            ]},
+            { heading: 'Catalog', links: [
+                { route: 'admin.career-roles.index', label: 'Career Roles', icon: 'career-roles' },
+                { route: 'admin.job-postings.index', label: 'Job Postings', icon: 'jobs' },
+                { route: 'admin.learning-resources.index', label: 'Learning Resources', icon: 'learning' },
+                { route: 'admin.skill-categories.index', label: 'Skill Categories', icon: 'categories' },
+                { route: 'admin.skills.index', label: 'Skills', icon: 'skills' },
+            ]},
+            { heading: 'Settings', links: [
+                { route: 'admin.settings.index', label: 'Settings', icon: 'settings' },
+            ]},
         ];
     }
     return [
-        {
-            heading: 'Overview',
-            links: [
-                { route: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
-            ],
-        },
-        {
-            heading: 'Your plan',
-            links: [
-                { route: 'recommendations.index', label: 'Recommendations', icon: 'recommendations' },
-                { route: 'roadmap.index', label: 'Roadmap', icon: 'roadmap' },
-            ],
-        },
-        {
-            heading: 'Explore',
-            links: [
-                { route: 'careers.index', label: 'Careers', icon: 'careers' },
-                { route: 'jobs.index', label: 'Jobs', icon: 'jobs' },
-                { route: 'skills.index', label: 'Skills', icon: 'skills' },
-                { route: 'learning.index', label: 'Learning', icon: 'learning' },
-            ],
-        },
-        {
-            heading: 'Documents',
-            links: [
-                { route: 'resume.index', label: 'Resumes', icon: 'resumes' },
-            ],
-        },
+        { heading: 'Overview', links: [
+            { route: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+        ]},
+        { heading: 'Your plan', links: [
+            { route: 'recommendations.index', label: 'Recommendations', icon: 'recommendations' },
+            { route: 'roadmap.index', label: 'Roadmap', icon: 'roadmap' },
+        ]},
+        { heading: 'Explore', links: [
+            { route: 'careers.index', label: 'Careers', icon: 'careers' },
+            { route: 'jobs.index', label: 'Jobs', icon: 'jobs' },
+            { route: 'skills.index', label: 'Skills', icon: 'skills' },
+            { route: 'learning.index', label: 'Learning', icon: 'learning' },
+        ]},
+        { heading: 'Documents', links: [
+            { route: 'resume.index', label: 'Resumes', icon: 'resumes' },
+        ]},
     ];
 });
 
-const dashboardRoute = computed(() => {
-    if (role.value === 'admin') return route('admin.dashboard');
-    return route('dashboard');
-});
-
+const dashboardRoute = computed(() => (role.value === 'admin' ? route('admin.dashboard') : route('dashboard')));
 const userInitial = (name) => name?.charAt(0).toUpperCase() ?? '?';
 
-function closeSidebar() {
-    showingSidebar.value = false;
-}
+function closeSidebar() { showingSidebar.value = false; }
+function handleResize() { if (window.innerWidth >= 640) showingSidebar.value = false; }
 
-function handleResize() {
-    if (window.innerWidth >= 640) {
-        showingSidebar.value = false;
-    }
-}
-
-onMounted(() => {
-    window.addEventListener('resize', handleResize);
-});
-
-onBeforeUnmount(() => {
-    window.removeEventListener('resize', handleResize);
-});
+onMounted(() => window.addEventListener('resize', handleResize));
+onBeforeUnmount(() => window.removeEventListener('resize', handleResize));
 </script>
 
 <template>
     <div>
         <FlashMessage />
 
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+        <div class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-gray-900 dark:text-gray-100">
             <!-- Mobile top bar -->
-            <div class="flex h-16 items-center justify-between border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 sm:hidden">
-                <Link :href="dashboardRoute" class="flex items-center gap-2">
-                    <ApplicationLogo class="block h-8 w-8 text-gray-800 dark:text-gray-200" />
-                    <span class="text-base font-bold text-gray-800 dark:text-gray-200">{{ siteName }}</span>
+            <div class="flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-md dark:border-gray-700 dark:bg-gray-800/95 sm:hidden">
+                <Link :href="dashboardRoute" class="flex items-center gap-2.5">
+                    <BrandMark :name="siteName" />
+                    <span class="text-[17px] font-semibold tracking-tight text-slate-900 dark:text-gray-100">{{ siteName }}</span>
                 </Link>
                 <button
                     @click="showingSidebar = true"
-                    class="inline-flex items-center justify-center rounded-md p-2 text-gray-400 dark:text-gray-500 transition duration-150 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-500 dark:hover:text-gray-300 focus:bg-gray-100 dark:focus:bg-gray-700 focus:text-gray-500 dark:focus:text-gray-300 focus:outline-none"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
                     aria-label="Open navigation"
                     :aria-expanded="showingSidebar"
                     aria-controls="sidebar-navigation"
                 >
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" />
                     </svg>
                 </button>
             </div>
@@ -151,7 +111,7 @@ onBeforeUnmount(() => {
             <!-- Mobile overlay -->
             <div
                 v-if="showingSidebar"
-                class="fixed inset-0 z-40 bg-gray-900/50 backdrop-blur-sm sm:hidden"
+                class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm sm:hidden"
                 @click="closeSidebar"
                 aria-hidden="true"
             ></div>
@@ -159,33 +119,31 @@ onBeforeUnmount(() => {
             <!-- Sidebar -->
             <aside
                 id="sidebar-navigation"
-                class="fixed inset-y-0 left-0 z-50 flex w-64 transform flex-col border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 transition-transform duration-300 ease-in-out sm:translate-x-0"
+                class="fixed inset-y-0 left-0 z-50 flex w-64 transform flex-col border-r border-slate-200 bg-white transition-transform duration-300 ease-in-out dark:border-gray-700 dark:bg-gray-800 sm:translate-x-0"
                 :class="showingSidebar ? 'translate-x-0' : '-translate-x-full'"
                 aria-label="Primary sidebar"
             >
-                <!-- Logo -->
-                <div class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 dark:border-gray-700 px-5">
-                    <Link :href="dashboardRoute" class="flex items-center gap-2.5">
-                        <ApplicationLogo class="block h-8 w-8 text-gray-800 dark:text-gray-200" />
-                        <span class="text-lg font-bold text-gray-800 dark:text-gray-200">{{ siteName }}</span>
+                <div class="flex h-16 shrink-0 items-center gap-3 border-b border-slate-200 px-5 dark:border-gray-700">
+                    <Link :href="dashboardRoute" class="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                        <BrandMark :name="siteName" />
+                        <span class="text-[17px] font-semibold tracking-tight text-slate-900 dark:text-gray-100">{{ siteName }}</span>
                     </Link>
                     <button
                         @click="closeSidebar"
-                        class="ms-auto inline-flex items-center justify-center rounded-md p-1.5 text-gray-400 dark:text-gray-500 transition duration-150 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none sm:hidden"
+                        class="ms-auto inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200 sm:hidden"
                         aria-label="Close navigation"
                     >
                         <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 6l12 12M18 6L6 18" />
                         </svg>
                     </button>
                 </div>
 
-                <!-- Navigation Links -->
-                <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-3" aria-label="Primary">
+                <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-4" aria-label="Primary">
                     <div v-for="section in navSections" :key="section.heading" class="space-y-1">
-                        <h3 v-if="section.links.length" class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                        <p v-if="section.links.length" class="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-gray-500">
                             {{ section.heading }}
-                        </h3>
+                        </p>
                         <NavLink
                             v-for="link in section.links"
                             :key="link.label"
@@ -193,8 +151,8 @@ onBeforeUnmount(() => {
                             :active="route().current(link.route)"
                         >
                             <template #icon>
-                                <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons[link.icon]" />
+                                <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" :d="icons[link.icon]" />
                                 </svg>
                             </template>
                             {{ link.label }}
@@ -202,75 +160,56 @@ onBeforeUnmount(() => {
                     </div>
                 </nav>
 
-                <!-- Sidebar Footer -->
-                <div class="shrink-0 border-t border-gray-200 dark:border-gray-700 p-3">
-                    <!-- Dark Mode Toggle -->
+                <div class="shrink-0 border-t border-slate-200 p-3 dark:border-gray-700">
                     <button
                         @click="toggleDark"
-                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
+                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-gray-400 dark:hover:bg-gray-700/60 dark:hover:text-gray-100"
                         :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                         :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                         :aria-pressed="isDark"
                     >
                         <svg v-if="isDark" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                         </svg>
                         <svg v-else class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                         </svg>
-                        {{ isDark ? 'Light Mode' : 'Dark Mode' }}
+                        {{ isDark ? 'Light mode' : 'Dark mode' }}
                     </button>
 
-                    <!-- User Dropdown -->
                     <div class="mt-2">
                         <Dropdown align="right" width="48" up>
                             <template #trigger>
-                                <button
-                                    class="group flex w-full items-center gap-3 rounded-lg p-2 text-start transition-colors hover:bg-gray-100 dark:hover:bg-gray-700/50 focus:outline-none"
-                                >
-                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900 text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                                <button class="group flex w-full items-center gap-3 rounded-lg p-2 text-start transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:bg-gray-700/60">
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
                                         {{ userInitial(user?.name) }}
                                     </span>
                                     <span class="min-w-0 flex-1">
-                                        <span class="block truncate text-sm font-medium text-gray-800 dark:text-gray-200">{{ user?.name }}</span>
-                                        <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{{ user?.email }}</span>
+                                        <span class="block truncate text-sm font-medium text-slate-900 dark:text-gray-100">{{ user?.name }}</span>
+                                        <span class="block truncate text-xs text-slate-500 dark:text-gray-400">{{ user?.email }}</span>
                                     </span>
-                                    <svg class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500 transition-transform group-hover:text-gray-500 dark:group-hover:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    <svg class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:text-slate-600 dark:text-gray-500 dark:group-hover:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 10l4 4 4-4" />
                                     </svg>
                                 </button>
                             </template>
 
                             <template #content>
-                                <DropdownLink :href="route('profile.edit')">
-                                    Profile
-                                </DropdownLink>
-                                <DropdownLink
-                                    :href="route('logout')"
-                                    method="post"
-                                    as="button"
-                                >
-                                    Log Out
-                                </DropdownLink>
+                                <DropdownLink :href="route('profile.edit')">Profile</DropdownLink>
+                                <DropdownLink :href="route('logout')" method="post" as="button">Log out</DropdownLink>
                             </template>
                         </Dropdown>
                     </div>
                 </div>
             </aside>
 
-            <!-- Main Content -->
             <div class="sm:pl-64">
-                <!-- Page Heading -->
-                <header
-                    class="bg-white dark:bg-gray-800 shadow"
-                    v-if="$slots.header"
-                >
+                <header v-if="$slots.header" class="border-b border-slate-200 bg-white dark:border-gray-700 dark:bg-gray-800">
                     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                         <slot name="header" />
                     </div>
                 </header>
 
-                <!-- Page Content -->
                 <main>
                     <slot />
                 </main>

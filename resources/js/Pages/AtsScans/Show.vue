@@ -77,21 +77,30 @@ const summary = (score) => {
             </div>
         </template>
 
-        <div class="bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8">
+        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Overall score -->
-                <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
+                <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
                     <p class="text-sm font-medium uppercase tracking-wider text-gray-400">Overall match</p>
                     <div class="relative mx-auto mt-4 h-40 w-40">
-                        <div
-                            class="flex h-40 w-40 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700"
-                            :style="{ background: `conic-gradient(${ringColor(scan.overall_score)} ${scan.overall_score}%, transparent 0)` }"
-                        >
-                            <div class="flex h-32 w-32 items-center justify-center rounded-full bg-white dark:bg-gray-800">
-                                <span class="text-4xl font-bold" :class="scan.overall_score >= 80 ? 'text-emerald-500' : scan.overall_score >= 60 ? 'text-amber-500' : 'text-red-500'">
-                                    {{ scan.overall_score }}%
-                                </span>
-                            </div>
+                        <svg viewBox="0 0 100 100" class="h-40 w-40 -rotate-90" aria-hidden="true">
+                            <circle cx="50" cy="50" r="42" fill="none" class="stroke-slate-200 dark:stroke-gray-700" stroke-width="10" />
+                            <circle
+                                cx="50"
+                                cy="50"
+                                r="42"
+                                fill="none"
+                                :stroke="ringColor(scan.overall_score)"
+                                stroke-width="10"
+                                stroke-linecap="round"
+                                :stroke-dasharray="264"
+                                :stroke-dashoffset="264 - (264 * scan.overall_score) / 100"
+                            />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-4xl font-bold tabular-nums" :class="scan.overall_score >= 80 ? 'text-emerald-600' : scan.overall_score >= 60 ? 'text-amber-600' : 'text-red-600'">
+                                {{ scan.overall_score }}%
+                            </span>
                         </div>
                     </div>
                     <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">{{ summary(scan.overall_score) }}</p>
@@ -100,7 +109,7 @@ const summary = (score) => {
 
                 <!-- Component scores -->
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <div v-for="component in components" :key="component.label" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div v-for="component in components" :key="component.label" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
                         <div class="flex items-baseline justify-between">
                             <p class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ component.label }}</p>
                             <span class="text-2xl font-bold" :class="component.value >= 80 ? 'text-emerald-500' : component.value >= 60 ? 'text-amber-500' : 'text-red-500'">
@@ -115,7 +124,7 @@ const summary = (score) => {
                 </div>
 
                 <!-- Keywords -->
-                <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Keyword analysis</h3>
                     <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
                         Skill keywords required by the job, with mention frequency in your resume.
@@ -150,7 +159,7 @@ const summary = (score) => {
 
                 <!-- Job required/preferred -->
                 <div v-if="scan.job.required_skills" class="grid gap-6 lg:grid-cols-2">
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-400">Required skills</h3>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <span
@@ -163,7 +172,7 @@ const summary = (score) => {
                             <span v-if="!(scan.job.required_skills.required || []).length" class="text-xs text-gray-400">None listed</span>
                         </div>
                     </div>
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                         <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-400">Preferred skills</h3>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <span
@@ -179,7 +188,7 @@ const summary = (score) => {
                 </div>
 
                 <!-- Suggestions -->
-                <div v-if="details.length" class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                <div v-if="details.length" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">How to improve</h3>
                     <div class="mt-4 space-y-3">
                         <div
