@@ -81,10 +81,10 @@ watch(
             <div
                 v-for="toast in toasts"
                 :key="toast.id"
-                class="pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-xl bg-white dark:bg-gray-800 p-4 shadow-lg ring-1"
-                :class="styles[toast.type].ring"
+                class="pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-800"
                 role="status"
             >
+                <span class="absolute inset-y-0 left-0 w-1" :class="styles[toast.type].bar" aria-hidden="true"></span>
 
                 <svg class="mt-0.5 h-5 w-5 shrink-0" :class="styles[toast.type].icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons[toast.type]" />

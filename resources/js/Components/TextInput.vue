@@ -2,37 +2,30 @@
 import { onMounted, ref } from 'vue';
 
 const props = defineProps({
-    id: {
-        type: String,
-    },
-    type: {
-        type: String,
-        default: 'text',
-    },
+    id: { type: String, default: undefined },
+    type: { type: String, default: 'text' },
+    modelValue: { type: [String, Number], default: '' },
 });
 
-const model = defineModel({
-    type: String,
-    required: true,
-});
-
+const emit = defineEmits(['update:modelValue']);
 const input = ref(null);
 
 onMounted(() => {
-    if (input.value.hasAttribute('autofocus')) {
+    if (input.value?.hasAttribute('autofocus')) {
         input.value.focus();
     }
 });
 
-defineExpose({ focus: () => input.value.focus() });
+defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
     <input
         :id="id"
-        :type="type"
-        class="rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-        v-model="model"
         ref="input"
+        :type="type"
+        :value="modelValue"
+        class="ui-input"
+        @input="emit('update:modelValue', $event.target.value)"
     />
 </template>

@@ -1,6 +1,6 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import TextInput from '@/Components/TextInput.vue';
+import SearchInput from '@/Components/SearchInput.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 import { usePage } from '@inertiajs/vue3';
@@ -55,8 +55,8 @@ function formatSalary(range) {
 
         <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="mb-6">
-                    <TextInput v-model="search" type="search" placeholder="Search careers..." class="w-full max-w-md" />
+                <div class="mb-6 max-w-md">
+                    <SearchInput v-model="search" placeholder="Search careers..." />
                 </div>
 
                 <div v-if="roles.data.length" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

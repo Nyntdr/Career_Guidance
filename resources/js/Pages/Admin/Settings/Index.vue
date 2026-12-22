@@ -90,11 +90,10 @@ function submit() {
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                    Settings
-                </h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Customize branding, currency, scoring weights, and content limits
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Configuration</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">Settings</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                    Customize branding, currency, scoring weights, and content limits.
                 </p>
             </div>
         </template>
@@ -106,7 +105,7 @@ function submit() {
                         v-for="group in groups"
                         :key="group"
                         v-show="keysFor(group).length"
-                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="ui-card p-6 sm:p-8"
                     >
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ group }}</h3>
 
