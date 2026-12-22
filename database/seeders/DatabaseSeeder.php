@@ -21,10 +21,10 @@ class DatabaseSeeder extends Seeder
             JobPostingSeeder::class,
         ]);
 
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => bcrypt('password'), 'role' => 'user', 'email_verified_at' => now()],
-        );
+        // User::firstOrCreate(
+        //     ['email' => 'test@example.com'],
+        //     ['name' => 'Test User', 'password' => bcrypt('password'), 'role' => 'user', 'email_verified_at' => now()],
+        // );
 
         User::firstOrCreate(
             ['email' => 'admin@example.com'],

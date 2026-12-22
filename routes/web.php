@@ -33,6 +33,7 @@ Route::aliasMiddleware('role', EnsureUserRole::class);
 Route::get('/', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
     ]);
 });
 
