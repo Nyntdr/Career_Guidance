@@ -1,12 +1,15 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, Link, useForm, router } from '@inertiajs/vue3';
+import { Head, useForm, router } from '@inertiajs/vue3';
 import { ref, computed, watch } from 'vue';
 import SearchInput from '@/Components/SearchInput.vue';
+import Pagination from '@/Components/Pagination.vue';
+import Checkbox from '@/Components/Checkbox.vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
 import DangerButton from '@/Components/DangerButton.vue';
 import Modal from '@/Components/Modal.vue';
 import useFormValidation, { validation as rules } from '@/composables/useFormValidation';
@@ -61,8 +64,12 @@ const editForm = useForm(defaultFormData());
 const createSelectedSkills = ref([]);
 const editSelectedSkills = ref([]);
 
+let searchTimer;
 watch(search, (val) => {
-    router.get(route('admin.job-postings.index'), { search: val || '' }, { preserveState: true, replace: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        router.get(route('admin.job-postings.index'), { search: val || '' }, { preserveState: true, replace: true });
+    }, 300);
 });
 
 function toggleSkill(arr, skill) {
@@ -182,21 +189,21 @@ function destroyPosting() {
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-gray-700">
                             <thead class="bg-slate-50 dark:bg-gray-800/60">
                                 <tr>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Title</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Company</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Location</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Skills</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Posted</th>
-                                    <th class="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Actions</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Title</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Company</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Location</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Skills</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Posted</th>
+                                    <th class="px-6 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 dark:divide-gray-700">
-                                <tr v-for="posting in postings.data" :key="posting.id" class="hover:bg-slate-50 dark:hover:bg-gray-700/40 transition-colors">
+                                <tr v-for="posting in postings.data" :key="posting.id" class="transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-gray-700/40">
                                     <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900 dark:text-gray-100">{{ posting.title }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600 dark:text-gray-400">{{ posting.company ?? '-' }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600 dark:text-gray-400">{{ posting.location ?? '-' }}</td>
                                     <td class="whitespace-nowrap px-6 py-4">
-                                        <span class="inline-flex rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 px-2.5 py-0.5 text-xs font-medium">{{ posting.required_skills?.length ?? 0 }} skills</span>
+                                        <span class="ui-badge bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">{{ posting.required_skills?.length ?? 0 }} skills</span>
                                     </td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600 dark:text-gray-400">{{ posting.posted_at ? new Date(posting.posted_at).toLocaleDateString() : '-' }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
@@ -211,47 +218,41 @@ function destroyPosting() {
                                     </td>
                                 </tr>
                                 <tr v-if="!postings.data.length">
-                                    <td colspan="6" class="px-6 py-12 text-center text-sm text-slate-500 dark:text-gray-400">No job postings found.</td>
+                                    <td colspan="6" class="px-6 py-14 text-center">
+                                        <p class="text-sm font-medium text-slate-900 dark:text-gray-100">No job postings found</p>
+                                        <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">Try adjusting your search or add a new posting.</p>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <div v-if="postings.links && postings.links.length > 3" class="flex items-center justify-between border-t border-gray-200 dark:border-gray-700 px-4 py-3">
-                        <p class="text-sm text-slate-600 dark:text-gray-400">Showing {{ postings.from }} to {{ postings.to }} of {{ postings.total }} results</p>
-                        <div class="flex gap-1">
-                            <Link v-for="link in postings.links" :key="link.label"
-                                :href="link.url || '#'"
-                                v-html="link.label"
-                                :class="{ 'bg-indigo-600 text-white': link.active, 'text-slate-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700': !link.active, 'opacity-50 cursor-not-allowed': !link.url }"
-                                class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150" />
-                        </div>
-                    </div>
+                    <Pagination :paginator="postings" bordered />
                 </div>
             </div>
         </div>
 
         <!-- Create Modal -->
-        <Modal :show="showCreateModal" @close="showCreateModal = false">
-            <div class="p-6 max-h-[80vh] overflow-y-auto">
-                <h3 class="text-lg font-medium text-slate-900 dark:text-gray-100">Create Job Posting</h3>
-                <form @submit.prevent="submitCreate" class="mt-4 space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Modal :show="showCreateModal" title="Create job posting" @close="showCreateModal = false">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">Add a job posting and its required skills.</p></template>
+            <form @submit.prevent="submitCreate">
+                <div class="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-5">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="c-title" value="Title" required />
-                            <TextInput id="c-title" v-model="createForm.title" type="text" class="mt-1 block w-full" autofocus required />
+                            <TextInput id="c-title" v-model="createForm.title" type="text" class="mt-1.5 block w-full" autofocus required />
                             <InputError :message="createForm.errors.title" />
                         </div>
                         <div>
                             <InputLabel for="c-company" value="Company" />
-                            <TextInput id="c-company" v-model="createForm.company" type="text" class="mt-1 block w-full" />
+                            <TextInput id="c-company" v-model="createForm.company" type="text" class="mt-1.5 block w-full" />
                             <InputError :message="createForm.errors.company" />
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="c-location" value="Location" />
-                            <TextInput id="c-location" v-model="createForm.location" type="text" class="mt-1 block w-full" />
+                            <TextInput id="c-location" v-model="createForm.location" type="text" class="mt-1.5 block w-full" />
                             <InputError :message="createForm.errors.location" />
                         </div>
                         <div>
@@ -266,10 +267,10 @@ function destroyPosting() {
                             <InputError :message="createForm.errors.seniority_level" />
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="c-posted" value="Posted Date" />
-                            <input id="c-posted" v-model="createForm.posted_at" type="date" class="ui-select mt-1.5" />
+                            <input id="c-posted" v-model="createForm.posted_at" type="date" class="ui-input mt-1.5" />
                             <InputError :message="createForm.errors.posted_at" />
                         </div>
                         <div>
@@ -285,66 +286,65 @@ function destroyPosting() {
                     </div>
                     <div>
                         <InputLabel for="c-desc" value="Description" />
-                        <textarea id="c-desc" v-model="createForm.raw_description" rows="3" class="ui-select mt-1.5" />
+                        <textarea id="c-desc" v-model="createForm.raw_description" rows="3" class="ui-input mt-1.5" />
                         <InputError :message="createForm.errors.raw_description" />
                     </div>
 
                     <div>
                         <InputLabel value="Required Skills" />
-                        <TextInput v-model="skillSearch" type="search" placeholder="Search skills..." class="mt-1 w-full" />
-                        <div class="mt-2 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-600 rounded-lg p-2 space-y-1">
+                        <SearchInput v-model="skillSearch" placeholder="Search skills..." class="mt-1.5" />
+                        <div class="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-gray-700">
                             <template v-for="(slist, cat) in filteredSkills" :key="cat">
-                                <p class="text-xs font-medium text-slate-500 dark:text-gray-400 mt-2 first:mt-0">{{ cat }}</p>
-                                <label v-for="skill in slist" :key="skill.id" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
-                                    <input type="checkbox" :checked="isSkillSelected(createSelectedSkills, skill.id)" @change="toggleSkill(createSelectedSkills, skill)" class="rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500" />
-                                    <span class="text-sm text-gray-800 dark:text-gray-200">{{ skill.name }}</span>
+                                <p class="mt-2 text-xs font-medium text-slate-500 first:mt-0 dark:text-gray-400">{{ cat }}</p>
+                                <label v-for="skill in slist" :key="skill.id" class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-slate-50 dark:hover:bg-gray-700">
+                                    <Checkbox :checked="isSkillSelected(createSelectedSkills, skill.id)" @update:checked="toggleSkill(createSelectedSkills, skill)" />
+                                    <span class="text-sm text-slate-800 dark:text-gray-200">{{ skill.name }}</span>
                                 </label>
                             </template>
-                            <p v-if="!Object.keys(filteredSkills).length" class="text-sm text-gray-400 py-2 text-center">No skills match</p>
+                            <p v-if="!Object.keys(filteredSkills).length" class="py-2 text-center text-sm text-slate-400 dark:text-gray-500">No skills match</p>
                         </div>
-                        <div v-if="createSelectedSkills.length" class="mt-2 flex flex-wrap gap-1">
-                            <span v-for="s in createSelectedSkills" :key="s.id" class="inline-flex items-center gap-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 text-xs">
+                        <div v-if="createSelectedSkills.length" class="mt-2 flex flex-wrap gap-1.5">
+                            <span v-for="s in createSelectedSkills" :key="s.id" class="ui-badge gap-1 bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
                                 {{ s.name }}
-                                <select v-model="s.importance" class="bg-transparent text-[10px] border-none outline-none">
+                                <select v-model="s.importance" class="border-none bg-transparent text-[10px] outline-none">
                                     <option value="required">req</option>
                                     <option value="preferred">pref</option>
                                 </select>
-                                <select v-model="s.min_proficiency" class="bg-transparent text-[10px] border-none outline-none">
+                                <select v-model="s.min_proficiency" class="border-none bg-transparent text-[10px] outline-none">
                                     <option :value="1">1</option><option :value="2">2</option><option :value="3">3</option><option :value="4">4</option><option :value="5">5</option>
                                 </select>
                             </span>
                         </div>
                     </div>
-
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" @click="showCreateModal = false" class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Cancel</button>
-                        <PrimaryButton :disabled="createForm.processing">Create</PrimaryButton>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                    <SecondaryButton type="button" @click="showCreateModal = false">Cancel</SecondaryButton>
+                    <PrimaryButton :disabled="createForm.processing">{{ createForm.processing ? 'Creating...' : 'Create posting' }}</PrimaryButton>
+                </div>
+            </form>
         </Modal>
 
         <!-- Edit Modal -->
-        <Modal :show="showEditModal" @close="showEditModal = false">
-            <div class="p-6 max-h-[80vh] overflow-y-auto">
-                <h3 class="text-lg font-medium text-slate-900 dark:text-gray-100">Edit Job Posting</h3>
-                <form @submit.prevent="submitEdit" class="mt-4 space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Modal :show="showEditModal" title="Edit job posting" @close="showEditModal = false">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">Update job posting details and required skills.</p></template>
+            <form @submit.prevent="submitEdit">
+                <div class="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-5">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="e-title" value="Title" required />
-                            <TextInput id="e-title" v-model="editForm.title" type="text" class="mt-1 block w-full" required />
+                            <TextInput id="e-title" v-model="editForm.title" type="text" class="mt-1.5 block w-full" required />
                             <InputError :message="editForm.errors.title" />
                         </div>
                         <div>
                             <InputLabel for="e-company" value="Company" />
-                            <TextInput id="e-company" v-model="editForm.company" type="text" class="mt-1 block w-full" />
+                            <TextInput id="e-company" v-model="editForm.company" type="text" class="mt-1.5 block w-full" />
                             <InputError :message="editForm.errors.company" />
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="e-location" value="Location" />
-                            <TextInput id="e-location" v-model="editForm.location" type="text" class="mt-1 block w-full" />
+                            <TextInput id="e-location" v-model="editForm.location" type="text" class="mt-1.5 block w-full" />
                             <InputError :message="editForm.errors.location" />
                         </div>
                         <div>
@@ -359,10 +359,10 @@ function destroyPosting() {
                             <InputError :message="editForm.errors.seniority_level" />
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="e-posted" value="Posted Date" />
-                            <input id="e-posted" v-model="editForm.posted_at" type="date" class="ui-select mt-1.5" />
+                            <input id="e-posted" v-model="editForm.posted_at" type="date" class="ui-input mt-1.5" />
                             <InputError :message="editForm.errors.posted_at" />
                         </div>
                         <div>
@@ -378,56 +378,55 @@ function destroyPosting() {
                     </div>
                     <div>
                         <InputLabel for="e-desc" value="Description" />
-                        <textarea id="e-desc" v-model="editForm.raw_description" rows="3" class="ui-select mt-1.5" />
+                        <textarea id="e-desc" v-model="editForm.raw_description" rows="3" class="ui-input mt-1.5" />
                         <InputError :message="editForm.errors.raw_description" />
                     </div>
 
                     <div>
                         <InputLabel value="Required Skills" />
-                        <TextInput v-model="skillSearch" type="search" placeholder="Search skills..." class="mt-1 w-full" />
-                        <div class="mt-2 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-600 rounded-lg p-2 space-y-1">
+                        <SearchInput v-model="skillSearch" placeholder="Search skills..." class="mt-1.5" />
+                        <div class="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-gray-700">
                             <template v-for="(slist, cat) in filteredSkills" :key="cat">
-                                <p class="text-xs font-medium text-slate-500 dark:text-gray-400 mt-2 first:mt-0">{{ cat }}</p>
-                                <label v-for="skill in slist" :key="skill.id" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
-                                    <input type="checkbox" :checked="isSkillSelected(editSelectedSkills, skill.id)" @change="toggleSkill(editSelectedSkills, skill)" class="rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500" />
-                                    <span class="text-sm text-gray-800 dark:text-gray-200">{{ skill.name }}</span>
+                                <p class="mt-2 text-xs font-medium text-slate-500 first:mt-0 dark:text-gray-400">{{ cat }}</p>
+                                <label v-for="skill in slist" :key="skill.id" class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-slate-50 dark:hover:bg-gray-700">
+                                    <Checkbox :checked="isSkillSelected(editSelectedSkills, skill.id)" @update:checked="toggleSkill(editSelectedSkills, skill)" />
+                                    <span class="text-sm text-slate-800 dark:text-gray-200">{{ skill.name }}</span>
                                 </label>
                             </template>
-                            <p v-if="!Object.keys(filteredSkills).length" class="text-sm text-gray-400 py-2 text-center">No skills match</p>
+                            <p v-if="!Object.keys(filteredSkills).length" class="py-2 text-center text-sm text-slate-400 dark:text-gray-500">No skills match</p>
                         </div>
-                        <div v-if="editSelectedSkills.length" class="mt-2 flex flex-wrap gap-1">
-                            <span v-for="s in editSelectedSkills" :key="s.id" class="inline-flex items-center gap-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 text-xs">
+                        <div v-if="editSelectedSkills.length" class="mt-2 flex flex-wrap gap-1.5">
+                            <span v-for="s in editSelectedSkills" :key="s.id" class="ui-badge gap-1 bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
                                 {{ s.name }}
-                                <select v-model="s.importance" class="bg-transparent text-[10px] border-none outline-none">
+                                <select v-model="s.importance" class="border-none bg-transparent text-[10px] outline-none">
                                     <option value="required">req</option>
                                     <option value="preferred">pref</option>
                                 </select>
-                                <select v-model="s.min_proficiency" class="bg-transparent text-[10px] border-none outline-none">
+                                <select v-model="s.min_proficiency" class="border-none bg-transparent text-[10px] outline-none">
                                     <option :value="1">1</option><option :value="2">2</option><option :value="3">3</option><option :value="4">4</option><option :value="5">5</option>
                                 </select>
                             </span>
                         </div>
                     </div>
-
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" @click="showEditModal = false" class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Cancel</button>
-                        <PrimaryButton :disabled="editForm.processing">Update</PrimaryButton>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                    <SecondaryButton type="button" @click="showEditModal = false">Cancel</SecondaryButton>
+                    <PrimaryButton :disabled="editForm.processing">{{ editForm.processing ? 'Saving...' : 'Save changes' }}</PrimaryButton>
+                </div>
+            </form>
         </Modal>
 
         <!-- Delete Confirmation -->
-        <Modal :show="confirmDelete" @close="confirmDelete = false">
-            <div class="p-6">
-                <h3 class="text-lg font-medium text-slate-900 dark:text-gray-100">Delete Job Posting</h3>
-                <p class="mt-2 text-sm text-slate-600 dark:text-gray-400">
-                    Are you sure you want to delete <strong>{{ deletingPosting?.title }}</strong> at <strong>{{ deletingPosting?.company }}</strong>?
+        <Modal :show="confirmDelete" title="Delete job posting" max-width="md" @close="confirmDelete = false">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">This action cannot be undone.</p></template>
+            <div class="px-6 py-5">
+                <p class="text-sm text-slate-600 dark:text-gray-400">
+                    Are you sure you want to delete <span class="font-semibold text-slate-900 dark:text-gray-100">{{ deletingPosting?.title }}</span> at <span class="font-semibold text-slate-900 dark:text-gray-100">{{ deletingPosting?.company }}</span>?
                 </p>
-                <div class="mt-6 flex justify-end gap-3">
-                    <button @click="confirmDelete = false" class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Cancel</button>
-                    <DangerButton @click="destroyPosting">Delete</DangerButton>
-                </div>
+            </div>
+            <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                <SecondaryButton @click="confirmDelete = false">Cancel</SecondaryButton>
+                <DangerButton @click="destroyPosting">Delete posting</DangerButton>
             </div>
         </Modal>
     </AuthenticatedLayout>

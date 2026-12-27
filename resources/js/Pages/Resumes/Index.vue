@@ -2,6 +2,8 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Modal from '@/Components/Modal.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
+import DangerButton from '@/Components/DangerButton.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import SpinnerIcon from '@/Components/SpinnerIcon.vue';
@@ -117,21 +119,20 @@ function currentYear() {
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                    My Resumes
-                </h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Upload a resume, get it parsed into skills, and run ATS scans against job postings
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Documents</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">My resumes</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                    Upload a resume, get it parsed into skills, and run ATS scans against job postings.
                 </p>
             </div>
         </template>
 
-        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
+        <div class="bg-slate-50 py-8 dark:bg-gray-900 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Upload / paste -->
-                <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add a resume</h3>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <div class="ui-card p-6 sm:p-8">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-gray-100">Add a resume</h3>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">
                         Upload a <span class="font-medium">.txt, .pdf, or .docx</span> file or paste raw text. We'll split it into sections and extract skills automatically.
                     </p>
 
@@ -144,7 +145,7 @@ function currentYear() {
                                     type="file"
                                     accept=".txt,.pdf,.docx"
                                     @change="fileSelected"
-                                    class="mt-1 block w-full text-sm text-gray-600 dark:text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-600 hover:file:bg-indigo-100 dark:file:bg-indigo-900/40 dark:file:text-indigo-400"
+                                    class="mt-1.5 block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 dark:text-gray-300 dark:file:bg-indigo-900/40 dark:file:text-indigo-300 dark:hover:file:bg-indigo-900/60"
                                 />
                                 <InputError :message="uploadForm.errors.resume_file" class="mt-2" />
                             </div>
@@ -155,7 +156,7 @@ function currentYear() {
                                     id="content"
                                     v-model="uploadForm.content"
                                     rows="4"
-                                    class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                    class="ui-input mt-1.5"
                                     placeholder="Paste the full text of your resume here…"
                                 />
                                 <InputError :message="uploadForm.errors.content" class="mt-2" />
@@ -169,7 +170,7 @@ function currentYear() {
                 </div>
 
                 <!-- Next-step prompt -->
-                <div v-if="unscanned" class="rounded-2xl border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/30 p-6 shadow-sm">
+                <div v-if="unscanned" class="rounded-2xl border border-indigo-200 bg-indigo-50 p-6 shadow-sm dark:border-indigo-700 dark:bg-indigo-900/30">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-start gap-3">
                             <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-500 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -189,13 +190,13 @@ function currentYear() {
                             <button
                                 type="button"
                                 @click="focusScan(unscanned)"
-                                class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+                                class="ui-btn-primary"
                             >
                                 Run ATS scan
                             </button>
                             <Link
                                 :href="route('recommendations.index')"
-                                class="inline-flex items-center rounded-lg border border-indigo-300 dark:border-indigo-700 px-4 py-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors"
+                                class="ui-btn-secondary"
                             >
                                 View recommendations
                             </Link>
@@ -208,25 +209,25 @@ function currentYear() {
                     <div
                         v-for="resume in resumes"
                         :key="resume.id"
-                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="ui-card p-6"
                     >
                         <div class="flex flex-wrap items-start justify-between gap-4">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                                    <h3 class="text-lg font-semibold text-slate-900 dark:text-gray-100">
                                         Resume v{{ resume.version }}
                                     </h3>
-                                    <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+                                    <span class="ui-badge bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
                                         {{ fileBadge(resume) }}
                                     </span>
                                     <span
                                         v-if="resume.is_primary"
-                                        class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
+                                        class="ui-badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
                                     >
                                         Primary
                                     </span>
                                 </div>
-                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                <p class="mt-1 text-xs text-slate-500 dark:text-gray-400">
                                     Uploaded {{ resume.uploaded_at }}
                                 </p>
                             </div>
@@ -234,22 +235,23 @@ function currentYear() {
                             <div class="flex flex-wrap items-center gap-2">
                                 <button
                                     v-if="!resume.is_primary"
+                                    type="button"
                                     @click="router.patch(route('resume.primary', resume.id))"
-                                    class="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                    class="ui-btn-secondary px-3 py-1.5 text-xs"
                                 >
                                     Make primary
                                 </button>
                                 <a
                                     v-if="resume.file_url && ['txt', 'pdf', 'docx'].includes(resume.file_type) && resume.file_url.startsWith('resumes/')"
                                     :href="route('resume.download', resume.id)"
-                                    class="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                    class="ui-btn-secondary px-3 py-1.5 text-xs"
                                 >
                                     Download
                                 </a>
                                 <Link
                                     v-if="resume.latest_scan"
                                     :href="route('ats.show', resume.latest_scan)"
-                                    class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 transition-colors"
+                                    class="ui-btn-primary px-3 py-1.5 text-xs"
                                 >
                                     View latest scan
                                 </Link>
@@ -258,18 +260,18 @@ function currentYear() {
 
                         <!-- Extracted skills -->
                         <div v-if="resume.skills.length" class="mt-5">
-                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Extracted skills</p>
+                            <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-gray-500">Extracted skills</p>
                             <div class="mt-2 flex flex-wrap gap-2">
                                 <span
                                     v-for="skill in resume.skills"
                                     :key="skill.id"
-                                    class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-300"
+                                    class="ui-badge bg-slate-100 text-slate-700 dark:bg-gray-700 dark:text-gray-300"
                                 >
                                     {{ skill.name }}
                                 </span>
                             </div>
                         </div>
-                        <div v-else class="mt-5 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
+                        <div v-else class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-900/20">
                             <p class="text-xs font-medium uppercase tracking-wider text-amber-700 dark:text-amber-400">No skills detected</p>
                             <p class="mt-1 text-xs text-amber-700 dark:text-amber-400">
                                 Automatic skill extraction found nothing. Add a dedicated Skills section to your resume, or add skills manually from your profile.
@@ -278,19 +280,19 @@ function currentYear() {
 
                         <!-- Sections peek -->
                         <details class="mt-5">
-                            <summary class="cursor-pointer text-xs font-medium uppercase tracking-wider text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                            <summary class="cursor-pointer text-xs font-medium uppercase tracking-wider text-slate-400 hover:text-slate-600 dark:text-gray-500 dark:hover:text-gray-200">
                                 Parsed sections ({{ resume.sections.length }})
                             </summary>
                             <div class="mt-3 space-y-2">
                                 <div
                                     v-for="section in resume.sections"
                                     :key="section.id"
-                                    class="rounded-lg border border-gray-200 dark:border-gray-700 p-3"
+                                    class="rounded-lg border border-slate-200 p-3 dark:border-gray-700"
                                 >
                                     <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                                         {{ sectionLabels[section.section_type] || section.section_type }}
                                     </p>
-                                    <p class="mt-1 max-h-24 overflow-y-auto text-xs whitespace-pre-wrap text-gray-500 dark:text-gray-400">
+                                    <p class="mt-1 max-h-24 overflow-y-auto whitespace-pre-wrap text-xs text-slate-500 dark:text-gray-400">
                                         {{ section.content }}
                                     </p>
                                 </div>
@@ -302,15 +304,15 @@ function currentYear() {
                             :id="`scan-${resume.id}`"
                             class="mt-5 rounded-xl border border-dashed p-4 transition-all"
                             :class="scanFocusId === resume.id
-                                ? 'border-indigo-400 bg-indigo-50/60 dark:border-indigo-500 dark:bg-indigo-900/20 ring-2 ring-indigo-300 dark:ring-indigo-700'
+                                ? 'border-indigo-400 bg-indigo-50/60 ring-2 ring-indigo-300 dark:border-indigo-500 dark:bg-indigo-900/20 dark:ring-indigo-700'
                                 : 'border-indigo-200 dark:border-indigo-800'"
                         >
-                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Scan against a job posting</p>
+                            <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-gray-500">Scan against a job posting</p>
                             <div v-if="jobs.length" class="mt-2 flex flex-wrap items-end gap-3">
                                 <select
                                     v-model="scanForm.job_posting_id"
                                     :disabled="scanningId !== null"
-                                    class="block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 sm:w-80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:opacity-50"
+                                    class="ui-select sm:w-80"
                                 >
                                     <option value="">Select a job…</option>
                                     <option v-for="job in jobs" :key="job.id" :value="job.id">
@@ -318,17 +320,18 @@ function currentYear() {
                                     </option>
                                 </select>
                                 <button
+                                    type="button"
                                     @click="runScan(resume)"
                                     :disabled="!scanForm.job_posting_id || scanningId !== null"
-                                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-40 transition-colors"
+                                    class="ui-btn-primary"
                                 >
                                     <SpinnerIcon v-if="scanningId === resume.id" size="h-4 w-4" />
                                     {{ scanningId === resume.id ? 'Scanning…' : 'Run ATS scan' }}
                                 </button>
                             </div>
-                            <p v-else class="mt-2 text-sm text-gray-400 dark:text-gray-500">
+                            <p v-else class="mt-2 text-sm text-slate-400 dark:text-gray-500">
                                 No job postings available yet.
-                                <Link v-if="isAdmin" :href="route('admin.job-postings.index')" class="text-indigo-500 hover:text-indigo-600">
+                                <Link v-if="isAdmin" :href="route('admin.job-postings.index')" class="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
                                     Add one
                                 </Link>.
                             </p>
@@ -336,8 +339,9 @@ function currentYear() {
 
                         <div class="mt-4 flex justify-end">
                             <button
+                                type="button"
                                 @click="deletingResume = resume"
-                                class="text-xs font-medium text-red-500 hover:text-red-600"
+                                class="text-xs font-medium text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                             >
                                 Delete resume
                             </button>
@@ -345,39 +349,31 @@ function currentYear() {
                     </div>
                 </div>
 
-                <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                <div v-else class="ui-card p-12 text-center">
+                    <p class="text-sm text-slate-500 dark:text-gray-400">
                         No resumes yet. Upload your first one above to see parsed sections and skills, then run an ATS scan against a job posting.
                     </p>
                 </div>
             </div>
         </div>
 
-        <Modal :show="deletingResume !== null" @close="deletingResume = null">
-            <div class="p-6">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Delete resume?</h2>
-                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    This permanently removes the resume and all of its ATS scans. This action cannot be undone.
+        <Modal :show="deletingResume !== null" title="Delete resume" max-width="md" @close="deletingResume = null">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">This action cannot be undone.</p></template>
+            <div class="px-6 py-5">
+                <p class="text-sm text-slate-600 dark:text-gray-400">
+                    This permanently removes <span class="font-semibold text-slate-900 dark:text-gray-100">Resume v{{ deletingResume?.version }}</span> and all of its ATS scans.
                 </p>
-
-                <div class="mt-6 flex justify-end gap-3">
-                    <button
-                        type="button"
-                        @click="deletingResume = null"
-                        class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-                    >
-                        Cancel
-                    </button>
-                    <button
-                        type="button"
-                        @click="deleting = true; router.delete(route('resume.destroy', deletingResume.id), { onFinish: () => { deleting = false; deletingResume = null; } })"
-                        :disabled="deleting"
-                        class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                        <SpinnerIcon v-if="deleting" size="h-4 w-4" />
-                        {{ deleting ? 'Deleting…' : 'Delete resume' }}
-                    </button>
-                </div>
+            </div>
+            <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                <SecondaryButton type="button" @click="deletingResume = null">Cancel</SecondaryButton>
+                <DangerButton
+                    type="button"
+                    :disabled="deleting"
+                    @click="deleting = true; router.delete(route('resume.destroy', deletingResume.id), { onFinish: () => { deleting = false; deletingResume = null; } })"
+                >
+                    <SpinnerIcon v-if="deleting" size="h-4 w-4" />
+                    {{ deleting ? 'Deleting…' : 'Delete resume' }}
+                </DangerButton>
             </div>
         </Modal>
     </AuthenticatedLayout>

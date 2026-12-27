@@ -126,20 +126,20 @@ function formatCost(cost) {
             </div>
         </template>
 
-        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
+        <div class="bg-slate-50 py-8 dark:bg-gray-900 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Role Switcher Tabs -->
-                <div v-if="assessments.length" class="flex flex-wrap items-center gap-2 border-b border-gray-200 dark:border-gray-700 pb-4">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mr-2">Your Roadmaps:</span>
+                <div v-if="assessments.length" class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4 dark:border-gray-700">
+                    <span class="mr-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-gray-500">Your roadmaps:</span>
                     <button
                         v-for="a in assessments"
                         :key="a.id"
                         type="button"
                         @click="switchRole(a.target_role_id)"
-                        class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all border"
+                        class="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all"
                         :class="a.target_role_id === selectedRoleId
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                            : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600'"
+                            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-indigo-600'"
                     >
                         <span>{{ a.role_title }}</span>
                         <span
@@ -154,14 +154,14 @@ function formatCost(cost) {
                 </div>
 
                 <!-- Empty state: run an assessment -->
-                <div v-if="!hasAssessment" class="mx-auto max-w-xl rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 text-center shadow-sm">
+                <div v-if="!hasAssessment" class="ui-card mx-auto max-w-xl p-8 text-center">
                     <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900/40">
                         <svg class="h-8 w-8 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-100">No assessment yet</h3>
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                    <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-gray-100">No assessment yet</h3>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-gray-400">
                         Run a skill-gap assessment against a target career role to build your personalized learning roadmap.
                     </p>
 
@@ -171,7 +171,7 @@ function formatCost(cost) {
                             <select
                                 id="target_role"
                                 v-model="runForm.target_role_id"
-                                class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="ui-select mt-1.5"
                             >
                                 <option value="">Best match (based on your skills)</option>
                                 <option v-for="role in roles" :key="role.id" :value="role.id">{{ role.title }}</option>
@@ -187,7 +187,7 @@ function formatCost(cost) {
                 <!-- Assessment present -->
                 <template v-else>
                     <!-- Stale assessment notice -->
-                    <div v-if="isStale" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-4">
+                    <div v-if="isStale" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20">
                         <div class="flex items-start gap-3">
                             <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -198,49 +198,51 @@ function formatCost(cost) {
                             </div>
                         </div>
                         <button
+                            type="button"
                             @click="submitRun"
                             :disabled="runForm.processing"
-                            class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-600 disabled:opacity-50 transition-colors"
+                            class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-amber-700 disabled:opacity-50"
                         >
                             {{ runForm.processing ? 'Re-running…' : 'Re-run now' }}
                         </button>
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="ui-card p-5">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Readiness</p>
-                            <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.readiness }}%</p>
-                            <p v-if="stats.targetRole" class="mt-1 truncate text-xs text-gray-500 dark:text-gray-400">for {{ stats.targetRole }}</p>
+                            <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.readiness }}%</p>
+                            <p v-if="stats.targetRole" class="mt-1 truncate text-xs text-slate-500 dark:text-gray-400">for {{ stats.targetRole }}</p>
                         </div>
-                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="ui-card p-5">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Open gaps</p>
-                            <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.gapCount }}</p>
+                            <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.gapCount }}</p>
                         </div>
-                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="ui-card p-5">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">In progress</p>
-                            <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.inProgress }}</p>
+                            <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.inProgress }}</p>
                         </div>
-                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                        <div class="ui-card p-5">
                             <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Completed</p>
-                            <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.completed }}</p>
+                            <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.completed }}</p>
                         </div>
-                        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm flex flex-col">
+                        <div class="ui-card flex flex-col p-5">
                             <p class="flex-1 text-sm font-medium text-indigo-600 dark:text-indigo-400">Re-run assessment</p>
-                            <label class="mt-2 block text-xs text-gray-500 dark:text-gray-400" for="rerun_target_role">
+                            <label class="mt-2 block text-xs text-slate-500 dark:text-gray-400" for="rerun_target_role">
                                 Target career role
                             </label>
                             <select
                                 id="rerun_target_role"
                                 v-model="runForm.target_role_id"
-                                class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="ui-select mt-1.5 py-1.5 text-sm"
                             >
                                 <option value="">Auto (best match)</option>
                                 <option v-for="role in roles" :key="role.id" :value="role.id">{{ role.title }}</option>
                             </select>
                             <button
+                                type="button"
                                 @click="submitRun"
                                 :disabled="runForm.processing"
-                                class="mt-2 inline-flex w-fit items-center gap-2 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+                                class="ui-btn-primary mt-2.5 w-fit px-3 py-1.5 text-xs"
                             >
                                 {{ runForm.processing ? 'Running…' : 'Run against this role' }}
                             </button>
@@ -251,41 +253,42 @@ function formatCost(cost) {
                         <div
                             v-for="item in items"
                             :key="item.id"
-                            class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                            class="ui-card p-6"
                             :class="{ 'opacity-60': statusOf(item) === 'completed' }"
                         >
                             <div class="flex flex-wrap items-start justify-between gap-4">
                                 <div>
-                                    <div class="flex items-center gap-3">
-                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ item.skill }}</h3>
-                                        <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="priorityColors[item.priority] ?? 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'">
+                                    <div class="flex flex-wrap items-center gap-3">
+                                        <h3 class="text-lg font-semibold text-slate-900 dark:text-gray-100">{{ item.skill }}</h3>
+                                        <span class="ui-badge" :class="priorityColors[item.priority] ?? 'bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300'">
                                             {{ item.priority }}
                                         </span>
-                                        <Link v-if="selectedRoleId" :href="route('careers.show', selectedRoleId)" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+                                        <Link v-if="selectedRoleId" :href="route('careers.show', selectedRoleId)" class="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400">
                                             View role →
                                         </Link>
                                     </div>
-                                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                                    <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">
                                         Level {{ item.current_level }} / {{ item.required_level }} required
                                     </p>
                                 </div>
 
-                                <div class="flex rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
+                                <div class="flex overflow-hidden rounded-lg border border-slate-300 dark:border-gray-600">
                                     <button
                                         v-for="status in statusOptions"
                                         :key="status"
+                                        type="button"
                                         @click="setStatus(item, status)"
                                         class="px-3 py-1.5 text-xs font-medium transition-colors"
                                         :class="statusOf(item) === status
-                                            ? (status === 'completed' ? 'bg-emerald-600 text-white' : status === 'in_progress' ? 'bg-amber-500 text-white' : 'bg-gray-400 text-white')
-                                            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'"
+                                            ? (status === 'completed' ? 'bg-emerald-600 text-white' : status === 'in_progress' ? 'bg-amber-500 text-white' : 'bg-slate-500 text-white')
+                                            : 'bg-white text-slate-600 hover:bg-slate-50 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'"
                                     >
                                         {{ statusLabels[status] }}
                                     </button>
                                 </div>
                             </div>
 
-                            <div class="mt-4 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700">
+                            <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-gray-700">
                                 <div
                                     class="h-full rounded-full bg-indigo-500 transition-all"
                                     :style="{ width: `${Math.min((item.current_level / Math.max(item.required_level, 1)) * 100, 100)}%` }"
@@ -293,7 +296,7 @@ function formatCost(cost) {
                             </div>
 
                             <div v-if="item.recommendations.length" class="mt-5">
-                                <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Recommended resources</p>
+                                <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-gray-500">Recommended resources</p>
                                 <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                     <a
                                         v-for="rec in item.recommendations"
@@ -301,29 +304,29 @@ function formatCost(cost) {
                                         :href="rec.url || '#'"
                                         :target="rec.url ? '_blank' : undefined"
                                         :rel="rec.url ? 'noopener noreferrer' : undefined"
-                                        class="group rounded-xl border border-gray-200 dark:border-gray-700 p-4 transition hover:border-indigo-300 dark:hover:border-indigo-700"
+                                        class="group rounded-xl border border-slate-200 p-4 transition hover:border-indigo-300 dark:border-gray-700 dark:hover:border-indigo-700"
                                     >
-                                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                                        <p class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-gray-100 dark:group-hover:text-indigo-400">
                                             {{ rec.title }}
                                         </p>
-                                        <p v-if="rec.provider" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ rec.provider }}</p>
-                                        <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
-                                            <span class="rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-0.5">{{ formatCost(rec.cost) }}</span>
+                                        <p v-if="rec.provider" class="mt-1 text-xs text-slate-500 dark:text-gray-400">{{ rec.provider }}</p>
+                                        <p class="mt-2 text-xs text-slate-400 dark:text-gray-500">
+                                            <span class="ui-badge bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">{{ formatCost(rec.cost) }}</span>
                                             <span v-if="rec.duration_hours" class="ml-2">{{ rec.duration_hours }} hrs</span>
                                         </p>
                                     </a>
                                 </div>
                             </div>
 
-                            <p v-else class="mt-5 text-sm text-gray-400 dark:text-gray-500">
+                            <p v-else class="mt-5 text-sm text-slate-500 dark:text-gray-400">
                                 No learning resources match this skill yet.
                             </p>
                         </div>
                     </div>
 
-                    <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
-                        <p class="text-sm text-gray-500 dark:text-gray-400">No skill gaps found for your target. Great job!</p>
-                        <Link :href="route('careers.index')" class="mt-3 inline-block text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <div v-else class="ui-card p-12 text-center">
+                        <p class="text-sm text-slate-500 dark:text-gray-400">No skill gaps found for your target. Great job!</p>
+                        <Link :href="route('careers.index')" class="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
                             Explore other careers
                         </Link>
                     </div>

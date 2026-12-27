@@ -1,8 +1,9 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, Link, useForm, router } from '@inertiajs/vue3';
+import { Head, useForm, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 import SearchInput from '@/Components/SearchInput.vue';
+import Pagination from '@/Components/Pagination.vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
@@ -34,8 +35,12 @@ const createForm = useForm({ name: '', category_id: '' });
 const editForm = useForm({ name: '', category_id: '' });
 const importForm = useForm({ csv: null });
 
+let searchTimer;
 watch(search, (val) => {
-    router.get(route('admin.skills.index'), { search: val || '', category: categoryFilter.value || '' }, { preserveState: true, replace: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        router.get(route('admin.skills.index'), { search: val || '', category: categoryFilter.value || '' }, { preserveState: true, replace: true });
+    }, 300);
 });
 watch(categoryFilter, (val) => {
     router.get(route('admin.skills.index'), { search: search.value || '', category: val || '' }, { preserveState: true, replace: true });
@@ -154,13 +159,7 @@ function destroySkill() {
                         </table>
                     </div>
 
-                    <div v-if="skills.links && skills.links.length > 3" class="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between">
-                        <p class="text-sm text-slate-600 dark:text-gray-400">Showing {{ skills.from }} to {{ skills.to }} of {{ skills.total }} results</p>
-                        <div class="flex flex-wrap gap-1">
-                            <Link v-for="link in skills.links" :key="link.label" :href="link.url || '#'" v-html="link.label"
-                                :class="['rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150', link.active ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100 dark:text-gray-400 dark:hover:bg-gray-700', !link.url && 'pointer-events-none opacity-50']" />
-                        </div>
-                    </div>
+                    <Pagination :paginator="skills" bordered />
                 </div>
             </div>
         </div>

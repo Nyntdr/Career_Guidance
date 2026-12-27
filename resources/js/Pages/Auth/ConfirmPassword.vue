@@ -30,9 +30,9 @@ const submit = () => {
         <Head title="Confirm password" />
 
         <div class="mb-8">
-            <p class="eyebrow">Secure area</p>
-            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Confirm your password</h1>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <p class="eyebrow dark:text-indigo-400">Secure area</p>
+            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100">Confirm your password</h1>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
                 This is a secure area of the application. Please confirm your password before continuing.
             </p>
         </div>

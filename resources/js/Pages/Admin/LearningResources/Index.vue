@@ -1,12 +1,15 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, Link, useForm, router } from '@inertiajs/vue3';
+import { Head, useForm, router } from '@inertiajs/vue3';
 import { ref, computed, watch } from 'vue';
 import SearchInput from '@/Components/SearchInput.vue';
+import Pagination from '@/Components/Pagination.vue';
+import Checkbox from '@/Components/Checkbox.vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
 import DangerButton from '@/Components/DangerButton.vue';
 import Modal from '@/Components/Modal.vue';
 import useFormValidation, { validation as rules } from '@/composables/useFormValidation';
@@ -40,8 +43,12 @@ const groupedSkills = computed(() => {
     return map;
 });
 
+let searchTimer;
 watch(search, (val) => {
-    router.get(route('admin.learning-resources.index'), { search: val || '', type: typeFilter.value || '' }, { preserveState: true, replace: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        router.get(route('admin.learning-resources.index'), { search: val || '', type: typeFilter.value || '' }, { preserveState: true, replace: true });
+    }, 300);
 });
 
 watch(typeFilter, (val) => {
@@ -113,10 +120,10 @@ const typeBadge = (t) => ({
     'course': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
     'article': 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
     'video': 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
-    'book': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
-    'certification': 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300',
-    'other': 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300',
-}[t] ?? 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300');
+    'book': 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+    'certification': 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
+    'other': 'bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300',
+}[t] ?? 'bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300');
 </script>
 
 <template>
@@ -162,18 +169,18 @@ const typeBadge = (t) => ({
                         <table class="min-w-full divide-y divide-slate-200 dark:divide-gray-700">
                             <thead class="bg-slate-50 dark:bg-gray-800/60">
                                 <tr>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Title</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Type</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Provider</th>
-                                    <th class="px-6 py-3 text-center text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Skills</th>
-                                    <th class="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-gray-400">Actions</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Title</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Type</th>
+                                    <th class="px-6 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Provider</th>
+                                    <th class="px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Skills</th>
+                                    <th class="px-6 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 dark:divide-gray-700">
-                                <tr v-for="r in resources.data" :key="r.id" class="hover:bg-slate-50 dark:hover:bg-gray-700/40 transition-colors">
+                                <tr v-for="r in resources.data" :key="r.id" class="transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-gray-700/40">
                                     <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900 dark:text-gray-100">{{ r.title }}</td>
                                     <td class="whitespace-nowrap px-6 py-4">
-                                        <span :class="typeBadge(r.resource_type)" class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize">{{ r.resource_type }}</span>
+                                        <span :class="typeBadge(r.resource_type)" class="ui-badge capitalize">{{ r.resource_type }}</span>
                                     </td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600 dark:text-gray-400">{{ r.provider ?? '-' }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-center text-sm text-slate-600 dark:text-gray-400">{{ r.skills?.length ?? 0 }}</td>
@@ -189,37 +196,31 @@ const typeBadge = (t) => ({
                                     </td>
                                 </tr>
                                 <tr v-if="!resources.data.length">
-                                    <td colspan="5" class="px-6 py-12 text-center text-sm text-slate-500 dark:text-gray-400">No resources found.</td>
+                                    <td colspan="5" class="px-6 py-14 text-center">
+                                        <p class="text-sm font-medium text-slate-900 dark:text-gray-100">No resources found</p>
+                                        <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">Try adjusting your search or filters.</p>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <div v-if="resources.links && resources.links.length > 3" class="flex items-center justify-between border-t border-gray-200 dark:border-gray-700 px-4 py-3">
-                        <p class="text-sm text-slate-600 dark:text-gray-400">Showing {{ resources.from }} to {{ resources.to }} of {{ resources.total }} results</p>
-                        <div class="flex gap-1">
-                            <Link v-for="link in resources.links" :key="link.label"
-                                :href="link.url || '#'"
-                                v-html="link.label"
-                                :class="{ 'bg-indigo-600 text-white': link.active, 'text-slate-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700': !link.active, 'opacity-50 cursor-not-allowed': !link.url }"
-                                class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150" />
-                        </div>
-                    </div>
+                    <Pagination :paginator="resources" bordered />
                 </div>
             </div>
         </div>
 
         <!-- Create Modal -->
-        <Modal :show="showCreateModal" @close="showCreateModal = false">
-            <div class="p-6 max-h-[80vh] overflow-y-auto">
-                <h3 class="text-lg font-medium text-slate-900 dark:text-gray-100">Create Resource</h3>
-                <form @submit.prevent="submitCreate" class="mt-4 space-y-4">
+        <Modal :show="showCreateModal" title="Create learning resource" @close="showCreateModal = false">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">Add a course, article, video, or book to the catalog.</p></template>
+            <form @submit.prevent="submitCreate">
+                <div class="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-5">
                     <div>
                         <InputLabel for="c-title" value="Title" required />
-                        <TextInput id="c-title" v-model="createForm.title" type="text" class="mt-1 block w-full" autofocus required />
+                        <TextInput id="c-title" v-model="createForm.title" type="text" class="mt-1.5 block w-full" autofocus required />
                         <InputError :message="createForm.errors.title" />
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="c-type" value="Type" />
                             <select id="c-type" v-model="createForm.resource_type" class="ui-select mt-1.5">
@@ -234,60 +235,59 @@ const typeBadge = (t) => ({
                         </div>
                         <div>
                             <InputLabel for="c-provider" value="Provider" />
-                            <TextInput id="c-provider" v-model="createForm.provider" type="text" class="mt-1 block w-full" />
+                            <TextInput id="c-provider" v-model="createForm.provider" type="text" class="mt-1.5 block w-full" />
                             <InputError :message="createForm.errors.provider" />
                         </div>
                     </div>
                     <div>
                         <InputLabel for="c-url" value="URL" />
-                        <TextInput id="c-url" v-model="createForm.url" type="url" class="mt-1 block w-full" placeholder="https://..." />
+                        <TextInput id="c-url" v-model="createForm.url" type="url" class="mt-1.5 block w-full" placeholder="https://..." />
                         <InputError :message="createForm.errors.url" />
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="c-duration" value="Duration (hours)" />
-                            <TextInput id="c-duration" v-model="createForm.duration_hours" type="number" step="0.5" min="0" class="mt-1 block w-full" />
+                            <TextInput id="c-duration" v-model="createForm.duration_hours" type="number" step="0.5" min="0" class="mt-1.5 block w-full" />
                             <InputError :message="createForm.errors.duration_hours" />
                         </div>
                         <div>
                             <InputLabel for="c-cost" :value="`Cost (${$page.props.settings?.currency_symbol ?? '$'})`" />
-                            <TextInput id="c-cost" v-model="createForm.cost" type="number" step="0.01" min="0" class="mt-1 block w-full" />
+                            <TextInput id="c-cost" v-model="createForm.cost" type="number" step="0.01" min="0" class="mt-1.5 block w-full" />
                             <InputError :message="createForm.errors.cost" />
                         </div>
                     </div>
 
                     <div>
                         <InputLabel value="Related Skills" />
-                        <div class="mt-2 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-600 rounded-lg p-2 space-y-1">
+                        <div class="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-gray-700">
                             <template v-for="(slist, cat) in groupedSkills" :key="cat">
-                                <p class="text-xs font-medium text-slate-500 dark:text-gray-400 mt-2 first:mt-0">{{ cat }}</p>
-                                <label v-for="skill in slist" :key="skill.id" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
-                                    <input type="checkbox" :value="skill.id" v-model="createForm.skill_ids" class="rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500" />
-                                    <span class="text-sm text-gray-800 dark:text-gray-200">{{ skill.name }}</span>
+                                <p class="mt-2 text-xs font-medium text-slate-500 first:mt-0 dark:text-gray-400">{{ cat }}</p>
+                                <label v-for="skill in slist" :key="skill.id" class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-slate-50 dark:hover:bg-gray-700">
+                                    <Checkbox v-model:checked="createForm.skill_ids" :value="skill.id" />
+                                    <span class="text-sm text-slate-800 dark:text-gray-200">{{ skill.name }}</span>
                                 </label>
                             </template>
                         </div>
                     </div>
-
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" @click="showCreateModal = false" class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Cancel</button>
-                        <PrimaryButton :disabled="createForm.processing">Create</PrimaryButton>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                    <SecondaryButton type="button" @click="showCreateModal = false">Cancel</SecondaryButton>
+                    <PrimaryButton :disabled="createForm.processing">{{ createForm.processing ? 'Creating...' : 'Create resource' }}</PrimaryButton>
+                </div>
+            </form>
         </Modal>
 
         <!-- Edit Modal -->
-        <Modal :show="showEditModal" @close="showEditModal = false">
-            <div class="p-6 max-h-[80vh] overflow-y-auto">
-                <h3 class="text-lg font-medium text-slate-900 dark:text-gray-100">Edit Resource</h3>
-                <form @submit.prevent="submitEdit" class="mt-4 space-y-4">
+        <Modal :show="showEditModal" title="Edit learning resource" @close="showEditModal = false">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">Update resource details and related skills.</p></template>
+            <form @submit.prevent="submitEdit">
+                <div class="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-5">
                     <div>
                         <InputLabel for="e-title" value="Title" required />
-                        <TextInput id="e-title" v-model="editForm.title" type="text" class="mt-1 block w-full" required />
+                        <TextInput id="e-title" v-model="editForm.title" type="text" class="mt-1.5 block w-full" required />
                         <InputError :message="editForm.errors.title" />
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="e-type" value="Type" />
                             <select id="e-type" v-model="editForm.resource_type" class="ui-select mt-1.5">
@@ -302,60 +302,59 @@ const typeBadge = (t) => ({
                         </div>
                         <div>
                             <InputLabel for="e-provider" value="Provider" />
-                            <TextInput id="e-provider" v-model="editForm.provider" type="text" class="mt-1 block w-full" />
+                            <TextInput id="e-provider" v-model="editForm.provider" type="text" class="mt-1.5 block w-full" />
                             <InputError :message="editForm.errors.provider" />
                         </div>
                     </div>
                     <div>
                         <InputLabel for="e-url" value="URL" />
-                        <TextInput id="e-url" v-model="editForm.url" type="url" class="mt-1 block w-full" placeholder="https://..." />
+                        <TextInput id="e-url" v-model="editForm.url" type="url" class="mt-1.5 block w-full" placeholder="https://..." />
                         <InputError :message="editForm.errors.url" />
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <InputLabel for="e-duration" value="Duration (hours)" />
-                            <TextInput id="e-duration" v-model="editForm.duration_hours" type="number" step="0.5" min="0" class="mt-1 block w-full" />
+                            <TextInput id="e-duration" v-model="editForm.duration_hours" type="number" step="0.5" min="0" class="mt-1.5 block w-full" />
                             <InputError :message="editForm.errors.duration_hours" />
                         </div>
                         <div>
                             <InputLabel for="e-cost" :value="`Cost (${$page.props.settings?.currency_symbol ?? '$'})`" />
-                            <TextInput id="e-cost" v-model="editForm.cost" type="number" step="0.01" min="0" class="mt-1 block w-full" />
+                            <TextInput id="e-cost" v-model="editForm.cost" type="number" step="0.01" min="0" class="mt-1.5 block w-full" />
                             <InputError :message="editForm.errors.cost" />
                         </div>
                     </div>
 
                     <div>
                         <InputLabel value="Related Skills" />
-                        <div class="mt-2 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-600 rounded-lg p-2 space-y-1">
+                        <div class="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-gray-700">
                             <template v-for="(slist, cat) in groupedSkills" :key="cat">
-                                <p class="text-xs font-medium text-slate-500 dark:text-gray-400 mt-2 first:mt-0">{{ cat }}</p>
-                                <label v-for="skill in slist" :key="skill.id" class="flex items-center gap-2 px-2 py-1 rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
-                                    <input type="checkbox" :value="skill.id" v-model="editForm.skill_ids" class="rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500" />
-                                    <span class="text-sm text-gray-800 dark:text-gray-200">{{ skill.name }}</span>
+                                <p class="mt-2 text-xs font-medium text-slate-500 first:mt-0 dark:text-gray-400">{{ cat }}</p>
+                                <label v-for="skill in slist" :key="skill.id" class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-slate-50 dark:hover:bg-gray-700">
+                                    <Checkbox v-model:checked="editForm.skill_ids" :value="skill.id" />
+                                    <span class="text-sm text-slate-800 dark:text-gray-200">{{ skill.name }}</span>
                                 </label>
                             </template>
                         </div>
                     </div>
-
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" @click="showEditModal = false" class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Cancel</button>
-                        <PrimaryButton :disabled="editForm.processing">Update</PrimaryButton>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                    <SecondaryButton type="button" @click="showEditModal = false">Cancel</SecondaryButton>
+                    <PrimaryButton :disabled="editForm.processing">{{ editForm.processing ? 'Saving...' : 'Save changes' }}</PrimaryButton>
+                </div>
+            </form>
         </Modal>
 
         <!-- Delete Confirmation -->
-        <Modal :show="confirmDelete" @close="confirmDelete = false">
-            <div class="p-6">
-                <h3 class="text-lg font-medium text-slate-900 dark:text-gray-100">Delete Resource</h3>
-                <p class="mt-2 text-sm text-slate-600 dark:text-gray-400">
-                    Are you sure you want to delete <strong>{{ deletingResource?.title }}</strong>?
+        <Modal :show="confirmDelete" title="Delete learning resource" max-width="md" @close="confirmDelete = false">
+            <template #description><p class="mt-1 text-sm text-slate-600 dark:text-gray-400">This action cannot be undone.</p></template>
+            <div class="px-6 py-5">
+                <p class="text-sm text-slate-600 dark:text-gray-400">
+                    Are you sure you want to delete <span class="font-semibold text-slate-900 dark:text-gray-100">{{ deletingResource?.title }}</span>?
                 </p>
-                <div class="mt-6 flex justify-end gap-3">
-                    <button @click="confirmDelete = false" class="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-slate-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Cancel</button>
-                    <DangerButton @click="destroyResource">Delete</DangerButton>
-                </div>
+            </div>
+            <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-gray-700 dark:bg-gray-800/60">
+                <SecondaryButton @click="confirmDelete = false">Cancel</SecondaryButton>
+                <DangerButton @click="destroyResource">Delete resource</DangerButton>
             </div>
         </Modal>
     </AuthenticatedLayout>

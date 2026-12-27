@@ -40,16 +40,16 @@ const submit = () => {
         <Head title="Create account" />
 
         <div class="mb-8">
-            <p class="eyebrow">Get started</p>
-            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Create your account</h1>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <p class="eyebrow dark:text-indigo-400">Get started</p>
+            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100">Create your account</h1>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
                 Build your profile and get career matches, skill gaps, and a roadmap built around you.
             </p>
         </div>
 
         <a
             :href="route('auth.google')"
-            class="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            class="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:border-gray-600 dark:bg-gray-900/60 dark:text-gray-200 dark:hover:border-gray-500 dark:hover:bg-gray-700 dark:focus-visible:ring-offset-gray-800"
         >
             <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -62,10 +62,10 @@ const submit = () => {
 
         <div class="relative my-6">
             <div class="absolute inset-0 flex items-center">
-                <div class="w-full border-t border-slate-200" />
+                <div class="w-full border-t border-slate-200 dark:border-gray-700" />
             </div>
             <div class="relative flex justify-center text-sm">
-                <span class="bg-white px-3 text-slate-500">or register with email</span>
+                <span class="bg-white px-3 text-slate-500 dark:bg-gray-800 dark:text-gray-400">or register with email</span>
             </div>
         </div>
 
@@ -139,9 +139,9 @@ const submit = () => {
             </button>
         </form>
 
-        <p class="mt-8 text-center text-sm text-slate-600">
+        <p class="mt-8 text-center text-sm text-slate-600 dark:text-gray-400">
             Already have an account?
-            <Link :href="route('login')" class="font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
+            <Link :href="route('login')" class="font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm dark:text-indigo-400 dark:hover:text-indigo-300 dark:focus-visible:ring-offset-gray-800">
                 Log in
             </Link>
         </p>

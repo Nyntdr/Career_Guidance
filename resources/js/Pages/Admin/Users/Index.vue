@@ -3,6 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, useForm, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 import SearchInput from '@/Components/SearchInput.vue';
+import Pagination from '@/Components/Pagination.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
@@ -32,8 +33,12 @@ const editForm = useForm({ name: '', email: '', password: '', password_confirmat
 const deletingUser = ref(null);
 const confirmDelete = ref(false);
 
+let searchTimer;
 watch(search, (val) => {
-    router.get(route('admin.users.index'), { search: val || '', role: roleFilter.value || '' }, { preserveState: true, replace: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        router.get(route('admin.users.index'), { search: val || '', role: roleFilter.value || '' }, { preserveState: true, replace: true });
+    }, 300);
 });
 watch(roleFilter, (val) => {
     router.get(route('admin.users.index'), { search: search.value || '', role: val || '' }, { preserveState: true, replace: true });
@@ -151,17 +156,7 @@ function destroyUser() {
                         </table>
                     </div>
 
-                    <div v-if="users.links && users.links.length > 3" class="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between">
-                        <p class="text-sm text-slate-600 dark:text-gray-400">Showing {{ users.from }} to {{ users.to }} of {{ users.total }} results</p>
-                        <div class="flex flex-wrap gap-1">
-                            <Link v-for="link in users.links" :key="link.label" :href="link.url || '#'" v-html="link.label"
-                                :class="[
-                                    'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150',
-                                    link.active ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100 dark:text-gray-400 dark:hover:bg-gray-700',
-                                    !link.url && 'pointer-events-none opacity-50',
-                                ]" />
-                        </div>
-                    </div>
+                    <Pagination :paginator="users" bordered />
                 </div>
             </div>
         </div>

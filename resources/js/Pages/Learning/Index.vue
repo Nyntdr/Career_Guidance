@@ -1,9 +1,9 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import TextInput from '@/Components/TextInput.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import SearchInput from '@/Components/SearchInput.vue';
+import Pagination from '@/Components/Pagination.vue';
+import { Head, router, usePage } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
-import { usePage } from '@inertiajs/vue3';
 import { formatMoney } from '@/lib/format';
 
 const settings = usePage().props.settings ?? {};
@@ -26,8 +26,12 @@ const typeColors = {
     other: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
 };
 
+let searchTimer;
 watch(search, (val) => {
-    router.get(route('learning.index'), { search: val || '', type: type.value || '' }, { preserveState: true, replace: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        router.get(route('learning.index'), { search: val || '', type: type.value || '' }, { preserveState: true, replace: true });
+    }, 300);
 });
 
 watch(type, (val) => {
@@ -47,34 +51,41 @@ function formatCost(cost) {
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">
-                    Learning
-                </h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Courses, articles, books and more to build your skills
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Explore</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">Learning</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
+                    Courses, articles, books and more to build your skills.
                 </p>
             </div>
         </template>
 
-        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
+        <div class="bg-slate-50 py-8 dark:bg-gray-900 sm:py-10">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <TextInput v-model="search" type="search" placeholder="Search resources..." class="w-full max-w-md" />
+                    <div class="w-full max-w-md">
+                        <SearchInput v-model="search" placeholder="Search resources..." />
+                    </div>
 
                     <div v-if="types.length" class="flex flex-wrap gap-2">
                         <button
+                            type="button"
                             @click="type = ''"
-                            class="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-                            :class="type === '' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'"
+                            class="rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                            :class="type === ''
+                                ? 'border-indigo-600 bg-indigo-600 text-white'
+                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'"
                         >
                             All
                         </button>
                         <button
                             v-for="t in types"
                             :key="t"
+                            type="button"
                             @click="type = type === t ? '' : t"
-                            class="rounded-full px-3 py-1.5 text-xs font-medium capitalize transition-colors"
-                            :class="type === t ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'"
+                            class="rounded-full border px-3 py-1.5 text-xs font-medium capitalize transition-colors"
+                            :class="type === t
+                                ? 'border-indigo-600 bg-indigo-600 text-white'
+                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'"
                         >
                             {{ t }}
                         </button>
@@ -85,26 +96,26 @@ function formatCost(cost) {
                     <div
                         v-for="resource in resources.data"
                         :key="resource.id"
-                        class="flex flex-col rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="ui-card flex flex-col p-6"
                     >
                         <div class="flex items-start justify-between gap-3">
                             <span
-                                class="rounded-full px-2.5 py-0.5 text-xs font-medium capitalize"
-                                :class="typeColors[resource.resource_type] ?? 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'"
+                                class="ui-badge capitalize"
+                                :class="typeColors[resource.resource_type] ?? 'bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300'"
                             >
                                 {{ resource.resource_type }}
                             </span>
-                            <span class="shrink-0 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 px-2.5 py-0.5 text-xs font-medium">
+                            <span class="ui-badge shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
                                 {{ formatCost(resource.cost) }}
                             </span>
                         </div>
 
-                        <h3 class="mt-3 text-lg font-semibold text-gray-900 dark:text-gray-100">
+                        <h3 class="mt-3 text-lg font-semibold text-slate-900 dark:text-gray-100">
                             {{ resource.title }}
                         </h3>
-                        <p v-if="resource.provider" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ resource.provider }}</p>
+                        <p v-if="resource.provider" class="mt-1 text-sm text-slate-500 dark:text-gray-400">{{ resource.provider }}</p>
 
-                        <p v-if="resource.duration_hours" class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+                        <p v-if="resource.duration_hours" class="mt-1 text-xs text-slate-400 dark:text-gray-500">
                             {{ resource.duration_hours }} hrs
                         </p>
 
@@ -112,7 +123,7 @@ function formatCost(cost) {
                             <span
                                 v-for="skill in resource.skills"
                                 :key="skill.id"
-                                class="rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 px-2 py-0.5 text-xs"
+                                class="ui-badge bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"
                             >
                                 {{ skill.name }}
                             </span>
@@ -124,32 +135,29 @@ function formatCost(cost) {
                                 :href="resource.url"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
+                                class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 transition-colors hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
                             >
                                 Open resource
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                 </svg>
                             </a>
-                            <span v-else class="text-sm text-gray-400">No external link</span>
+                            <span v-else class="text-sm text-slate-400 dark:text-gray-500">No external link</span>
                         </div>
                     </div>
                 </div>
 
-                <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">No learning resources found.</p>
+                <div v-else class="ui-card p-12 text-center">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-gray-700/60 dark:text-gray-400">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-4.35-4.35m1.1-5.4a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0Z" />
+                        </svg>
+                    </div>
+                    <p class="mt-3 text-sm font-medium text-slate-900 dark:text-gray-100">No learning resources found</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">Try adjusting your search or type filter.</p>
                 </div>
 
-                <div v-if="resources.links && resources.links.length > 3" class="mt-6 flex items-center justify-between">
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Showing {{ resources.from }} to {{ resources.to }} of {{ resources.total }} results</p>
-                    <div class="flex gap-1">
-                        <Link v-for="link in resources.links" :key="link.label"
-                            :href="link.url || '#'"
-                            v-html="link.label"
-                            :class="{ 'bg-indigo-600 text-white': link.active, 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700': !link.active, 'opacity-50 cursor-not-allowed': !link.url }"
-                            class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors" />
-                    </div>
-                </div>
+                <Pagination :paginator="resources" />
             </div>
         </div>
     </AuthenticatedLayout>

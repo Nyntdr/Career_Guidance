@@ -15,76 +15,78 @@ defineProps({
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-100">Reports</h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">System analytics and insights</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">Overview</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100 sm:text-3xl">Reports</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">System analytics and insights.</p>
             </div>
         </template>
 
-        <div class="py-8">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="bg-slate-50 py-8 dark:bg-gray-900 sm:py-10">
+            <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
                 <!-- Onboarding Funnel -->
-                <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
-                    <h3 class="mb-4 text-base font-semibold text-gray-800 dark:text-gray-100">Onboarding Funnel</h3>
-                    <div class="grid gap-6 sm:grid-cols-5">
+                <div class="ui-card p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <h3 class="text-base font-semibold text-slate-900 dark:text-gray-100">Onboarding funnel</h3>
+                        <span class="ui-badge bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">{{ onboardingStats.profile_rate }}% profile rate</span>
+                    </div>
+                    <div class="mb-5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-gray-700">
+                        <div class="h-2 rounded-full bg-indigo-600 transition-all" :style="{ width: onboardingStats.profile_rate + '%' }"></div>
+                    </div>
+                    <div class="grid gap-6 grid-cols-2 sm:grid-cols-5">
                         <div>
-                            <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ onboardingStats.total_candidates }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Users</p>
-                        </div>
-                        <div class="flex items-center">
-                            <div class="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700">
-                                <div class="h-2 rounded-full bg-indigo-500" :style="{ width: onboardingStats.profile_rate + '%' }"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ onboardingStats.has_profile }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Has Profile ({{ onboardingStats.profile_rate }}%)</p>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-gray-100">{{ onboardingStats.total_candidates }}</p>
+                            <p class="text-sm text-slate-500 dark:text-gray-400">Users</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ onboardingStats.has_education }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Added Education</p>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-gray-100">{{ onboardingStats.has_profile }}</p>
+                            <p class="text-sm text-slate-500 dark:text-gray-400">Has profile</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ onboardingStats.has_experience }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Added Experience</p>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-gray-100">{{ onboardingStats.has_education }}</p>
+                            <p class="text-sm text-slate-500 dark:text-gray-400">Added education</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ onboardingStats.has_skills }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Added Skills</p>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-gray-100">{{ onboardingStats.has_experience }}</p>
+                            <p class="text-sm text-slate-500 dark:text-gray-400">Added experience</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-gray-100">{{ onboardingStats.has_skills }}</p>
+                            <p class="text-sm text-slate-500 dark:text-gray-400">Added skills</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="grid gap-8 lg:grid-cols-2">
                     <!-- In-Demand Skills -->
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
-                        <div class="border-b border-gray-200 dark:border-gray-700 px-5 py-4">
-                            <h3 class="text-base font-semibold text-gray-800 dark:text-gray-100">Top In-Demand Skills</h3>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Skills required by the most career roles</p>
+                    <div class="ui-card overflow-hidden">
+                        <div class="border-b border-slate-200 px-5 py-4 dark:border-gray-700">
+                            <h3 class="text-base font-semibold text-slate-900 dark:text-gray-100">Top in-demand skills</h3>
+                            <p class="mt-1 text-xs text-slate-500 dark:text-gray-400">Skills required by the most career roles</p>
                         </div>
-                        <div class="divide-y divide-gray-200 dark:divide-gray-700">
-                            <div v-for="(skill, i) in inDemandSkills" :key="skill.id" class="flex items-center justify-between px-5 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                        <div class="divide-y divide-slate-200 dark:divide-gray-700">
+                            <div v-for="(skill, i) in inDemandSkills" :key="skill.id" class="flex items-center justify-between px-5 py-3 transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-gray-700/40">
                                 <div class="flex items-center gap-3">
-                                    <span class="text-sm font-medium text-gray-400 w-6">{{ i + 1 }}.</span>
-                                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ skill.name }}</span>
+                                    <span class="w-6 text-sm font-medium text-slate-400 dark:text-gray-500">{{ i + 1 }}.</span>
+                                    <span class="text-sm font-medium text-slate-900 dark:text-gray-100">{{ skill.name }}</span>
                                 </div>
-                                <span class="inline-flex items-center rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300 px-2.5 py-0.5 text-xs font-medium">{{ skill.role_count }} roles</span>
+                                <span class="ui-badge bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">{{ skill.role_count }} roles</span>
                             </div>
-                            <div v-if="!inDemandSkills.length" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No skill data yet.</div>
+                            <div v-if="!inDemandSkills.length" class="px-5 py-8 text-center text-sm text-slate-500 dark:text-gray-400">No skill data yet.</div>
                         </div>
                     </div>
 
                     <!-- Career Roles by Skill Count -->
-                    <div class="rounded-2xl border border-indigo-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
-                        <div class="border-b border-gray-200 dark:border-gray-700 px-5 py-4">
-                            <h3 class="text-base font-semibold text-gray-800 dark:text-gray-100">Career Roles by Skill Count</h3>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Roles with the most skill requirements</p>
+                    <div class="ui-card overflow-hidden">
+                        <div class="border-b border-slate-200 px-5 py-4 dark:border-gray-700">
+                            <h3 class="text-base font-semibold text-slate-900 dark:text-gray-100">Career roles by skill count</h3>
+                            <p class="mt-1 text-xs text-slate-500 dark:text-gray-400">Roles with the most skill requirements</p>
                         </div>
-                        <div class="divide-y divide-gray-200 dark:divide-gray-700">
-                            <div v-for="role in roleSkillsCount" :key="role.id" class="flex items-center justify-between px-5 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ role.title }}</span>
-                                <span class="inline-flex items-center rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300 px-2.5 py-0.5 text-xs font-medium">{{ role.skills_count }} skills</span>
+                        <div class="divide-y divide-slate-200 dark:divide-gray-700">
+                            <div v-for="role in roleSkillsCount" :key="role.id" class="flex items-center justify-between px-5 py-3 transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-gray-700/40">
+                                <span class="text-sm font-medium text-slate-900 dark:text-gray-100">{{ role.title }}</span>
+                                <span class="ui-badge bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">{{ role.skills_count }} skills</span>
                             </div>
-                            <div v-if="!roleSkillsCount.length" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No role data yet.</div>
+                            <div v-if="!roleSkillsCount.length" class="px-5 py-8 text-center text-sm text-slate-500 dark:text-gray-400">No role data yet.</div>
                         </div>
                     </div>
                 </div>

@@ -1,10 +1,10 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import SearchInput from '@/Components/SearchInput.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import Pagination from '@/Components/Pagination.vue';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
-import { usePage } from '@inertiajs/vue3';
-import { formatMoney, scoreColor } from '@/lib/format';
+import { formatMoney, growthColors, scoreColor, seniorityColors } from '@/lib/format';
 
 const settings = usePage().props.settings ?? {};
 
@@ -15,21 +15,12 @@ const props = defineProps({
 
 const search = ref(props.filters.search ?? '');
 
-const growthColors = {
-    Growing: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
-    Stable: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-    Declining: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
-};
-
-const seniorityColors = {
-    Entry: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
-    Mid: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-    Senior: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
-    Lead: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
-};
-
+let searchTimer;
 watch(search, (val) => {
-    router.get(route('careers.index'), { search: val || '' }, { preserveState: true, replace: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        router.get(route('careers.index'), { search: val || '' }, { preserveState: true, replace: true });
+    }, 300);
 });
 
 function formatSalary(range) {
@@ -64,47 +55,47 @@ function formatSalary(range) {
                         v-for="role in roles.data"
                         :key="role.id"
                         :href="route('careers.show', role.id)"
-                        class="group rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm transition-all hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700"
+                        class="ui-card-interactive group p-6"
                     >
                         <div class="flex items-start justify-between gap-3">
-                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            <h3 class="text-lg font-semibold text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-gray-100 dark:group-hover:text-indigo-400">
                                 {{ role.title }}
                             </h3>
-                            <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex shrink-0 items-center gap-1.5">
                                 <span
                                     v-if="role.user_match_score !== null && role.user_match_score !== undefined"
-                                    class="rounded-full px-2 py-0.5 text-xs font-semibold"
+                                    class="ui-badge font-semibold"
                                     :class="scoreColor(role.user_match_score)"
                                 >
                                     {{ role.user_match_score }}% Match
                                 </span>
                                 <span
-                                    class="rounded-full px-2.5 py-0.5 text-xs font-medium"
-                                    :class="seniorityColors[role.typical_seniority] ?? 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'"
+                                    class="ui-badge"
+                                    :class="seniorityColors[role.typical_seniority] ?? 'bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300'"
                                 >
                                     {{ role.typical_seniority }}
                                 </span>
                             </div>
                         </div>
 
-                        <p class="mt-2 line-clamp-3 text-sm text-gray-500 dark:text-gray-400">
+                        <p class="mt-2 line-clamp-3 text-sm text-slate-500 dark:text-gray-400">
                             {{ role.description }}
                         </p>
 
                         <div class="mt-4 space-y-2 text-sm">
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-500 dark:text-gray-400">Salary range</span>
-                                <span class="font-medium text-gray-800 dark:text-gray-100">{{ formatSalary(role.avg_salary_range) }}</span>
+                                <span class="text-slate-500 dark:text-gray-400">Salary range</span>
+                                <span class="font-medium text-slate-800 dark:text-gray-100">{{ formatSalary(role.avg_salary_range) }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-500 dark:text-gray-400">Skills required</span>
-                                <span class="font-medium text-gray-800 dark:text-gray-100">{{ role.skills_count }}</span>
+                                <span class="text-slate-500 dark:text-gray-400">Skills required</span>
+                                <span class="font-medium text-slate-800 dark:text-gray-100">{{ role.skills_count }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-500 dark:text-gray-400">Growth outlook</span>
+                                <span class="text-slate-500 dark:text-gray-400">Growth outlook</span>
                                 <span
-                                    class="rounded-full px-2.5 py-0.5 text-xs font-medium"
-                                    :class="growthColors[role.growth_outlook] ?? 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'"
+                                    class="ui-badge"
+                                    :class="growthColors[role.growth_outlook] ?? 'bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300'"
                                 >
                                     {{ role.growth_outlook }}
                                 </span>
@@ -113,20 +104,17 @@ function formatSalary(range) {
                     </Link>
                 </div>
 
-                <div v-else class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">No career roles found.</p>
+                <div v-else class="ui-card p-12 text-center">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-gray-700/60 dark:text-gray-400">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-4.35-4.35m1.1-5.4a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0Z" />
+                        </svg>
+                    </div>
+                    <p class="mt-3 text-sm font-medium text-slate-900 dark:text-gray-100">No career roles found</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">Try adjusting your search query.</p>
                 </div>
 
-                <div v-if="roles.links && roles.links.length > 3" class="mt-6 flex items-center justify-between">
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Showing {{ roles.from }} to {{ roles.to }} of {{ roles.total }} results</p>
-                    <div class="flex gap-1">
-                        <Link v-for="link in roles.links" :key="link.label"
-                            :href="link.url || '#'"
-                            v-html="link.label"
-                            :class="{ 'bg-indigo-600 text-white': link.active, 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700': !link.active, 'opacity-50 cursor-not-allowed': !link.url }"
-                            class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors" />
-                    </div>
-                </div>
+                <Pagination :paginator="roles" />
             </div>
         </div>
     </AuthenticatedLayout>

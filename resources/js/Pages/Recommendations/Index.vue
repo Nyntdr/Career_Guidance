@@ -3,6 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AiLoadingOverlay from '@/Components/AiLoadingOverlay.vue';
 import SpinnerIcon from '@/Components/SpinnerIcon.vue';
 import { useAsyncStatus } from '@/composables/useAsyncStatus';
+import { scoreColor } from '@/lib/format';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { onMounted, ref } from 'vue';
 
@@ -39,12 +40,6 @@ onMounted(() => {
         },
     });
 });
-
-function scoreColor(score) {
-    if (score >= 70) return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
-    if (score >= 40) return 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
-    return 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300';
-}
 
 function regenerate() {
     if (regenerating.value || generatingId.value !== null || autoGenerating.value) return;
@@ -127,7 +122,7 @@ function formatGenerated(value) {
                     type="button"
                     @click="regenerate"
                     :disabled="regenerating || generatingId !== null"
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                    class="ui-btn-primary shrink-0"
                 >
                     <SpinnerIcon v-if="regenerating" size="h-4 w-4" />
                     <svg v-else class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,34 +133,41 @@ function formatGenerated(value) {
             </div>
         </template>
 
-        <div class="bg-slate-50 dark:bg-gray-900 py-8 sm:py-10">
+        <div class="bg-slate-50 py-8 dark:bg-gray-900 sm:py-10">
             <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-                <div class="grid gap-4 sm:grid-cols-4" :class="{ 'opacity-60 transition-opacity': regenerating }">
-                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                <div v-if="stats.skillsAssessed > 0" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" :class="{ 'opacity-60 transition-opacity': regenerating }">
+                    <div class="ui-card p-5">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Skills assessed</p>
-                        <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.skillsAssessed }}</p>
+                        <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.skillsAssessed }}</p>
                     </div>
-                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="ui-card p-5">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Recommendations</p>
-                        <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.recommendations }}</p>
+                        <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.recommendations }}</p>
                     </div>
-                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="ui-card p-5">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Best match</p>
-                        <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">{{ stats.topMatch }}%</p>
+                        <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-gray-100">{{ stats.topMatch }}%</p>
                     </div>
-                    <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+                    <div class="ui-card p-5">
                         <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Last generated</p>
-                        <p class="mt-2 text-sm font-semibold text-gray-900 dark:text-gray-100">{{ formatGenerated(stats.generatedAt) }}</p>
+                        <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-gray-100">{{ formatGenerated(stats.generatedAt) }}</p>
                     </div>
                 </div>
 
-                <div v-if="stats.skillsAssessed > 0" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-indigo-50/40 dark:bg-gray-800 p-4">
+                <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div v-for="n in 4" :key="n" class="ui-card p-5">
+                        <div class="h-3 w-24 animate-pulse rounded bg-slate-200 dark:bg-gray-700" />
+                        <div class="mt-2 h-8 w-16 animate-pulse rounded bg-slate-200 dark:bg-gray-700" />
+                    </div>
+                </div>
+
+                <div v-if="stats.skillsAssessed > 0" class="rounded-2xl border border-slate-200 bg-indigo-50/40 p-4 dark:border-gray-700 dark:bg-gray-800">
                     <div class="flex items-start gap-3">
                         <svg class="mt-0.5 h-5 w-5 shrink-0 text-indigo-500 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <div class="text-sm text-gray-600 dark:text-gray-300">
-                            <p class="font-medium text-gray-800 dark:text-gray-100">How we match you</p>
+                        <div class="text-sm text-slate-600 dark:text-gray-300">
+                            <p class="font-medium text-slate-900 dark:text-gray-100">How we match you</p>
                             <p class="mt-1">
                                 Scores blend your skill overlap with each role (70% essential / 30% preferred weighting)
                                 plus a semantic similarity pass and a small career-path bonus — all deterministic, not a black box.
@@ -176,37 +178,32 @@ function formatGenerated(value) {
                     </div>
                 </div>
 
-                <div v-if="stats.skillsAssessed === 0" class="grid gap-4 sm:grid-cols-4">
-                    <div v-for="n in 4" :key="n" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
-                        <div class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
-                        <div class="mt-2 h-8 w-16 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+                <div v-if="stats.skillsAssessed === 0" class="ui-card p-12 text-center">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-gray-100">Add skills to unlock personalized recommendations</h3>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-gray-400">We rank career roles by your current skill set and career goals.</p>
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <Link :href="route('profile.edit')" class="ui-btn-primary">
+                            Update my profile
+                        </Link>
+                        <Link :href="route('resume.index')" class="ui-btn-secondary">
+                            Upload a resume instead
+                        </Link>
                     </div>
-                </div>
-
-                <div v-if="stats.skillsAssessed === 0" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center">
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add skills to unlock personalized recommendations</h3>
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">We rank career roles by your current skill set and career goals.</p>
-                    <Link :href="route('profile.edit')" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
-                        Update my profile
-                    </Link>
-                    <Link :href="route('resume.index')" class="mt-3 inline-flex items-center gap-2 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-gray-700 transition-colors">
-                        Upload a resume instead
-                    </Link>
                 </div>
 
                 <div v-else-if="!recommendations.length" class="space-y-4">
                     <div class="grid gap-4 sm:grid-cols-3">
-                        <div v-for="n in 3" :key="n" class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
+                        <div v-for="n in 3" :key="n" class="ui-card p-6">
                             <div class="flex items-start justify-between gap-4">
                                 <div class="space-y-3">
-                                    <div class="h-4 w-32 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
-                                    <div class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+                                    <div class="h-4 w-32 animate-pulse rounded bg-slate-200 dark:bg-gray-700" />
+                                    <div class="h-3 w-24 animate-pulse rounded bg-slate-200 dark:bg-gray-700" />
                                 </div>
-                                <div class="h-7 w-14 rounded-full bg-gray-200 dark:bg-gray-700 animate-pulse" />
+                                <div class="h-7 w-14 animate-pulse rounded-full bg-slate-200 dark:bg-gray-700" />
                             </div>
                             <div class="mt-4 space-y-2">
-                                <div class="h-3 w-full rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
-                                <div class="h-3 w-3/4 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+                                <div class="h-3 w-full animate-pulse rounded bg-slate-200 dark:bg-gray-700" />
+                                <div class="h-3 w-3/4 animate-pulse rounded bg-slate-200 dark:bg-gray-700" />
                             </div>
                         </div>
                     </div>
@@ -223,38 +220,38 @@ function formatGenerated(value) {
                     <div
                         v-for="rec in recommendations"
                         :key="rec.id"
-                        class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm"
+                        class="ui-card p-6"
                     >
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ rec.title }}</h3>
-                                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                                <h3 class="text-lg font-semibold text-slate-900 dark:text-gray-100">{{ rec.title }}</h3>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-gray-400">
                                     {{ rec.category }}
                                     <span v-if="rec.salary_range !== 'Not specified'"> · {{ rec.salary_range }}</span>
                                 </p>
                             </div>
                             <span
-                                class="shrink-0 rounded-full px-3 py-1 text-sm font-bold"
+                                class="ui-badge shrink-0 px-3 py-1 text-sm font-bold"
                                 :class="scoreColor(rec.match_score)"
                             >
                                 {{ rec.match_score }}% match
                             </span>
                         </div>
 
-                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                            <span v-if="rec.growth_outlook" class="rounded-full bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300 px-2.5 py-0.5">
+                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-gray-400">
+                            <span v-if="rec.growth_outlook" class="ui-badge bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300">
                                 {{ rec.growth_outlook }}
                             </span>
                         </div>
 
-                        <div v-if="rec.rationale" class="mt-4 rounded-xl bg-indigo-50 dark:bg-gray-700/40 p-4 text-sm text-gray-700 dark:text-gray-300">
+                        <div v-if="rec.rationale" class="mt-4 rounded-xl bg-indigo-50/70 p-4 text-sm text-slate-700 dark:bg-gray-700/40 dark:text-gray-300">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <p>{{ rec.rationale }}</p>
                                 <span
                                     :class="rec.rationale_source === 'llm'
                                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                                        : 'bg-gray-100 text-gray-600 dark:bg-gray-600/40 dark:text-gray-300'"
-                                    class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium"
+                                        : 'bg-slate-100 text-slate-600 dark:bg-gray-600/40 dark:text-gray-300'"
+                                    class="ui-badge shrink-0"
                                 >
                                     {{ rec.rationale_source === 'llm' ? 'AI-generated' : 'Standard explanation' }}
                                 </span>
@@ -264,7 +261,7 @@ function formatGenerated(value) {
                                 type="button"
                                 @click="explain(rec)"
                                 :disabled="generatingId !== null || regenerating"
-                                class="mt-3 inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-white px-2.5 py-1 text-xs font-medium text-indigo-600 transition-colors hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 dark:text-indigo-300 dark:hover:bg-gray-700"
+                                class="ui-btn-secondary mt-3 px-3 py-1.5 text-xs"
                             >
                                 <SpinnerIcon v-if="generatingId === rec.id" size="h-3.5 w-3.5" />
                                 <svg v-else class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -275,28 +272,28 @@ function formatGenerated(value) {
                         </div>
 
                         <div v-if="rec.matched_skills.length" class="mt-4">
-                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">You match</p>
+                            <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-gray-500">You match</p>
                             <div class="mt-1.5 flex flex-wrap gap-1.5">
-                                <span v-for="skill in rec.matched_skills" :key="skill" class="rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 px-2.5 py-0.5 text-xs">
+                                <span v-for="skill in rec.matched_skills" :key="skill" class="ui-badge bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
                                     {{ skill }}
                                 </span>
                             </div>
                         </div>
 
                         <div v-if="rec.missing_skills.length" class="mt-3">
-                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Growth areas</p>
+                            <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-gray-500">Growth areas</p>
                             <div class="mt-1.5 flex flex-wrap gap-1.5">
-                                <span v-for="skill in rec.missing_skills" :key="skill" class="rounded-full bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 px-2.5 py-0.5 text-xs">
+                                <span v-for="skill in rec.missing_skills" :key="skill" class="ui-badge bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                                     {{ skill }}
                                 </span>
                             </div>
                         </div>
 
-                        <div class="mt-4 flex flex-wrap gap-3 text-sm">
-                            <Link :href="route('careers.show', rec.role_id)" class="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                        <div class="mt-4 flex flex-wrap gap-4 text-sm">
+                            <Link :href="route('careers.show', rec.role_id)" class="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300">
                                 View role →
                             </Link>
-                            <Link :href="route('roadmap.index', { role: rec.role_id })" class="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                            <Link :href="route('roadmap.index', { role: rec.role_id })" class="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300">
                                 {{ hasAssessmentMap?.[rec.role_id] ? 'View roadmap' : 'Build roadmap' }}
                             </Link>
                         </div>

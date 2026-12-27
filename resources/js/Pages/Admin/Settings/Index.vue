@@ -107,7 +107,7 @@ function submit() {
                         v-show="keysFor(group).length"
                         class="ui-card p-6 sm:p-8"
                     >
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ group }}</h3>
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-gray-100">{{ group }}</h3>
 
                         <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             <template v-for="key in keysFor(group)" :key="key">
@@ -118,7 +118,7 @@ function submit() {
                                         :id="`s-${key}`"
                                         type="text"
                                         v-model="form[key]"
-                                        class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                        class="ui-input mt-1.5"
                                     />
                                     <InputError :message="form.errors[key]" class="mt-2" />
                                 </div>
@@ -129,7 +129,7 @@ function submit() {
                                     <select
                                         :id="`s-${key}`"
                                         v-model="form[key]"
-                                        class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                        class="ui-select mt-1.5"
                                     >
                                         <option v-for="(label, value) in def(key).options ?? {}" :key="value" :value="value">
                                             {{ label }}
@@ -147,7 +147,7 @@ function submit() {
                                         v-model.number="form[key]"
                                         :min="def(key).min"
                                         :max="def(key).max"
-                                        class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                        class="ui-input mt-1.5"
                                     />
                                     <InputError :message="form.errors[key]" class="mt-2" />
                                 </div>
@@ -157,7 +157,7 @@ function submit() {
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <InputLabel :value="def(key).label" />
                                         <span
-                                            class="rounded-full px-2.5 py-0.5 text-xs font-medium"
+                                            class="ui-badge"
                                             :class="weightTotal(key) === 100
                                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
                                                 : 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'"
@@ -167,7 +167,7 @@ function submit() {
                                     </div>
                                     <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                                         <div v-for="(label, subKey) in def(key).keys ?? {}" :key="subKey">
-                                            <label :for="`s-${key}-${subKey}`" class="text-xs font-medium text-gray-500 dark:text-gray-400">
+                                            <label :for="`s-${key}-${subKey}`" class="text-xs font-medium text-slate-500 dark:text-gray-400">
                                                 {{ label }} (%)
                                             </label>
                                             <input
@@ -176,7 +176,7 @@ function submit() {
                                                 v-model.number="form[key][subKey]"
                                                 min="0"
                                                 max="100"
-                                                class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                                class="ui-input mt-1.5"
                                             />
                                         </div>
                                     </div>
@@ -190,7 +190,7 @@ function submit() {
                         <PrimaryButton :disabled="form.processing">
                             {{ form.processing ? 'Saving…' : 'Save settings' }}
                         </PrimaryButton>
-                        <span class="text-xs text-gray-400 dark:text-gray-500">
+                        <span class="text-xs text-slate-500 dark:text-gray-400">
                             Clearing a field returns it to its default.
                         </span>
                     </div>

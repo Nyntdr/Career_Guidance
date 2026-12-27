@@ -1,4 +1,5 @@
 <script setup>
+import Checkbox from '@/Components/Checkbox.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
@@ -230,8 +231,8 @@ const skipAll = () => {
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                 </div>
-                <h2 class="mt-3 text-2xl font-bold text-gray-900 dark:text-gray-100">Welcome! Let's set up your profile</h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <h2 class="mt-3 text-2xl font-bold text-slate-900 dark:text-gray-100">Welcome! Let's set up your profile</h2>
+                <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">
                     In a few minutes you'll get career matches, an ATS resume score, and a personalized learning roadmap.
                 </p>
                 <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-300">
@@ -262,27 +263,27 @@ const skipAll = () => {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                         </svg>
                     </span>
-                    <span class="mt-1 font-medium text-gray-900 dark:text-gray-100">Upload my resume</span>
-                    <span class="text-xs text-gray-500 dark:text-gray-400">We'll extract your skills and sections automatically (.txt, .pdf, .docx)</span>
+                    <span class="mt-1 font-medium text-slate-900 dark:text-gray-100">Upload my resume</span>
+                    <span class="text-xs text-slate-500 dark:text-gray-400">We'll extract your skills and sections automatically (.txt, .pdf, .docx)</span>
                 </button>
 
                 <button
                     type="button"
                     @click="startManual"
-                    class="flex flex-col items-start gap-1 rounded-xl border-2 border-gray-200 dark:border-gray-600 p-4 text-left transition hover:border-gray-400 dark:hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                    class="flex flex-col items-start gap-1 rounded-xl border-2 border-slate-200 p-4 text-left transition hover:border-slate-400 hover:bg-slate-50 dark:border-gray-600 dark:hover:border-gray-400 dark:hover:bg-gray-700"
                 >
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700">
-                        <svg class="h-5 w-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-gray-700">
+                        <svg class="h-5 w-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                     </span>
-                    <span class="mt-1 font-medium text-gray-900 dark:text-gray-100">Enter details manually</span>
-                    <span class="text-xs text-gray-500 dark:text-gray-400">Answer a few short questions about your career</span>
+                    <span class="mt-1 font-medium text-slate-900 dark:text-gray-100">Enter details manually</span>
+                    <span class="text-xs text-slate-500 dark:text-gray-400">Answer a few short questions about your career</span>
                 </button>
             </div>
 
             <div class="text-center">
-                <button type="button" @click="skipAll" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Skip all for now</button>
+                <button type="button" @click="skipAll" class="text-sm text-slate-500 hover:text-slate-700 dark:text-gray-400 dark:hover:text-gray-300">Skip all for now</button>
             </div>
         </div>
 
@@ -290,8 +291,8 @@ const skipAll = () => {
         <div v-else-if="mode === 'upload'" class="space-y-5">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">Upload your resume</h2>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-gray-100">Upload your resume</h2>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">
                         We'll parse it into sections and pull out your skills so you're matched instantly.
                     </p>
                 </div>
@@ -306,7 +307,7 @@ const skipAll = () => {
                         type="file"
                         accept=".txt,.pdf,.docx"
                         @change="uploadFile"
-                        class="mt-1 block w-full text-sm text-gray-600 dark:text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-600 hover:file:bg-indigo-100 dark:file:bg-indigo-900/40 dark:file:text-indigo-400"
+                        class="mt-1.5 block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 dark:text-gray-300 dark:file:bg-indigo-900/40 dark:file:text-indigo-300 dark:hover:file:bg-indigo-900/60"
                     />
                     <InputError :message="uploadForm.errors.resume_file" class="mt-2" />
                 </div>
@@ -317,14 +318,14 @@ const skipAll = () => {
                         id="ow-resume-content"
                         v-model="uploadForm.content"
                         rows="4"
-                        class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="ui-input mt-1.5"
                         placeholder="Paste the full text of your resume here…"
                     />
                     <InputError :message="uploadForm.errors.content" class="mt-2" />
                 </div>
 
                 <div class="flex items-center justify-between pt-1">
-                    <button type="button" @click="skipAll" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Skip for now</button>
+                    <button type="button" @click="skipAll" class="text-sm text-slate-500 hover:text-slate-700 dark:text-gray-400 dark:hover:text-gray-300">Skip for now</button>
                     <PrimaryButton :disabled="uploadForm.processing">
                         {{ uploadForm.processing ? 'Parsing…' : 'Upload & get started' }}
                     </PrimaryButton>
@@ -336,8 +337,8 @@ const skipAll = () => {
         <div v-else>
         <!-- Header -->
         <div class="mb-6 text-center">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Welcome! Let's set up your profile</h2>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-gray-100">Welcome! Let's set up your profile</h2>
+            <p class="mt-1 text-sm text-slate-500 dark:text-gray-400">
                 Add your career details below — it takes about two minutes.
             </p>
         </div>
@@ -355,12 +356,12 @@ const skipAll = () => {
                         class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors"
                         :class="s.num <= step
                             ? 'bg-indigo-600 text-white'
-                            : 'bg-gray-200 dark:bg-gray-600 text-gray-500 dark:text-gray-400'"
+                            : 'bg-slate-200 text-slate-500 dark:bg-gray-700 dark:text-gray-400'"
                     >
                         <span v-if="completed.has(s.num) && s.num < totalSteps">&#10003;</span>
                         <span v-else>{{ s.num }}</span>
                     </div>
-                    <span class="mt-1 text-xs text-gray-500 dark:text-gray-400" :class="{ 'font-medium text-indigo-600 dark:text-indigo-400': s.num === step }">
+                    <span class="mt-1 text-xs text-slate-500 dark:text-gray-400" :class="{ 'font-medium text-indigo-600 dark:text-indigo-400': s.num === step }">
                         {{ s.label }}
                     </span>
                 </div>
@@ -370,7 +371,7 @@ const skipAll = () => {
                     v-for="s in steps.slice(0, -1)"
                     :key="s.num"
                     class="h-1 flex-1 rounded-full transition-colors"
-                    :class="s.num <= step ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-600'"
+                    :class="s.num <= step ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-gray-700'"
                 />
             </div>
         </div>
@@ -380,33 +381,33 @@ const skipAll = () => {
             <form @submit.prevent="submitProfile" class="space-y-4">
                 <div>
                     <InputLabel for="oh-headline" value="Headline" />
-                    <TextInput id="oh-headline" type="text" class="mt-1 block w-full" v-model="profileForm.headline" placeholder="e.g. Software Engineer with 5 years of experience" />
+                    <TextInput id="oh-headline" type="text" class="mt-1.5 block w-full" v-model="profileForm.headline" placeholder="e.g. Software Engineer with 5 years of experience" />
                     <InputError :message="profileForm.errors.headline" />
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <InputLabel for="oh-title" value="Current Title" />
-                        <TextInput id="oh-title" type="text" class="mt-1 block w-full" v-model="profileForm.current_title" placeholder="e.g. Senior Developer" />
+                        <TextInput id="oh-title" type="text" class="mt-1.5 block w-full" v-model="profileForm.current_title" placeholder="e.g. Senior Developer" />
                         <InputError :message="profileForm.errors.current_title" />
                     </div>
                     <div>
                         <InputLabel for="oh-exp" value="Years of Experience" />
-                        <TextInput id="oh-exp" type="number" class="mt-1 block w-full" v-model="profileForm.years_experience" min="0" max="70" />
+                        <TextInput id="oh-exp" type="number" class="mt-1.5 block w-full" v-model="profileForm.years_experience" min="0" max="70" />
                         <InputError :message="profileForm.errors.years_experience" />
                     </div>
                 </div>
                 <div>
                     <InputLabel for="oh-location" value="Location" />
-                    <TextInput id="oh-location" type="text" class="mt-1 block w-full" v-model="profileForm.location" placeholder="e.g. San Francisco, CA" />
+                    <TextInput id="oh-location" type="text" class="mt-1.5 block w-full" v-model="profileForm.location" placeholder="e.g. San Francisco, CA" />
                     <InputError :message="profileForm.errors.location" />
                 </div>
                 <div>
                     <InputLabel for="oh-bio" value="Bio" />
-                    <textarea id="oh-bio" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" v-model="profileForm.bio" rows="3" placeholder="Tell us about yourself..." />
+                    <textarea id="oh-bio" class="ui-input mt-1.5" v-model="profileForm.bio" rows="3" placeholder="Tell us about yourself..." />
                     <InputError :message="profileForm.errors.bio" />
                 </div>
                 <div class="flex items-center justify-between pt-2">
-                    <button type="button" @click="skipAll" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Skip all for now</button>
+                    <button type="button" @click="skipAll" class="text-sm text-slate-500 hover:text-slate-700 dark:text-gray-400 dark:hover:text-gray-300">Skip all for now</button>
                     <PrimaryButton :disabled="profileForm.processing">Save &amp; Continue</PrimaryButton>
                 </div>
             </form>
@@ -414,68 +415,68 @@ const skipAll = () => {
 
         <!-- Step 2: Skills -->
         <div v-if="step === 2">
-            <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">Add your key skills and rate your proficiency.</p>
+            <p class="mb-4 text-sm text-slate-600 dark:text-gray-400">Add your key skills and rate your proficiency.</p>
             <form @submit.prevent="addSkill" class="flex items-end gap-3">
                 <div class="flex-1">
                     <InputLabel for="oh-skill" value="Skill" />
-                    <TextInput id="oh-skill" type="text" class="mt-1 block w-full" v-model="skillForm.skill_name" placeholder="e.g. Python" />
+                    <TextInput id="oh-skill" type="text" class="mt-1.5 block w-full" v-model="skillForm.skill_name" placeholder="e.g. Python" />
                     <InputError :message="skillForm.errors.skill_name" />
                 </div>
-                <div class="w-36">
+                <div class="w-40">
                     <InputLabel for="oh-proficiency" value="Proficiency" />
-                    <select id="oh-proficiency" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" v-model="skillForm.proficiency_level">
+                    <select id="oh-proficiency" class="ui-select mt-1.5" v-model="skillForm.proficiency_level">
                         <option v-for="i in 5" :key="i" :value="i">{{ proficiencyLabels[i] }}</option>
                     </select>
                     <InputError :message="skillForm.errors.proficiency_level" />
                 </div>
-                <PrimaryButton :disabled="skillForm.processing || !skillForm.skill_name" class="mb-0.5">Add</PrimaryButton>
+                <PrimaryButton :disabled="skillForm.processing || !skillForm.skill_name">Add</PrimaryButton>
             </form>
 
             <div v-if="addedSkills.length" class="mt-4 flex flex-wrap gap-2">
-                <span v-for="s in addedSkills" :key="s" class="rounded-full bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1 text-sm text-indigo-700 dark:text-indigo-300">{{ s }}</span>
+                <span v-for="s in addedSkills" :key="s" class="ui-badge bg-indigo-50 px-3 py-1 text-sm text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">{{ s }}</span>
             </div>
 
             <div class="mt-6 flex items-center justify-between">
-                <button type="button" @click="skipSkills" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Skip this step</button>
+                <button type="button" @click="skipSkills" class="text-sm text-slate-500 hover:text-slate-700 dark:text-gray-400 dark:hover:text-gray-300">Skip this step</button>
                 <PrimaryButton @click="submitSkills">Continue</PrimaryButton>
             </div>
         </div>
 
         <!-- Step 3: Education -->
         <div v-if="step === 3">
-            <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">Add your highest or most recent education.</p>
+            <p class="mb-4 text-sm text-slate-600 dark:text-gray-400">Add your highest or most recent education.</p>
             <form @submit.prevent="submitEducation" class="space-y-4">
                 <div>
-                    <InputLabel for="oh-inst" value="Institution" />
-                    <TextInput id="oh-inst" type="text" class="mt-1 block w-full" v-model="eduForm.institution" required />
+                    <InputLabel for="oh-inst" value="Institution" required />
+                    <TextInput id="oh-inst" type="text" class="mt-1.5 block w-full" v-model="eduForm.institution" required />
                     <InputError :message="eduForm.errors.institution" />
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <InputLabel for="oh-degree" value="Degree" />
-                        <TextInput id="oh-degree" type="text" class="mt-1 block w-full" v-model="eduForm.degree" placeholder="e.g. Bachelor of Science" />
+                        <TextInput id="oh-degree" type="text" class="mt-1.5 block w-full" v-model="eduForm.degree" placeholder="e.g. Bachelor of Science" />
                         <InputError :message="eduForm.errors.degree" />
                     </div>
                     <div>
                         <InputLabel for="oh-field" value="Field of Study" />
-                        <TextInput id="oh-field" type="text" class="mt-1 block w-full" v-model="eduForm.field_of_study" placeholder="e.g. Computer Science" />
+                        <TextInput id="oh-field" type="text" class="mt-1.5 block w-full" v-model="eduForm.field_of_study" placeholder="e.g. Computer Science" />
                         <InputError :message="eduForm.errors.field_of_study" />
                     </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <InputLabel for="oh-edu-start" value="Start Date" />
-                        <TextInput id="oh-edu-start" type="date" class="mt-1 block w-full" v-model="eduForm.start_date" />
+                        <TextInput id="oh-edu-start" type="date" class="mt-1.5 block w-full" v-model="eduForm.start_date" />
                         <InputError :message="eduForm.errors.start_date" />
                     </div>
                     <div>
                         <InputLabel for="oh-edu-end" value="End Date" />
-                        <TextInput id="oh-edu-end" type="date" class="mt-1 block w-full" v-model="eduForm.end_date" />
+                        <TextInput id="oh-edu-end" type="date" class="mt-1.5 block w-full" v-model="eduForm.end_date" />
                         <InputError :message="eduForm.errors.end_date" />
                     </div>
                 </div>
                 <div class="flex items-center justify-between pt-2">
-                    <button type="button" @click="skipEducation" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Skip this step</button>
+                    <button type="button" @click="skipEducation" class="text-sm text-slate-500 hover:text-slate-700 dark:text-gray-400 dark:hover:text-gray-300">Skip this step</button>
                     <PrimaryButton :disabled="eduForm.processing">Save &amp; Continue</PrimaryButton>
                 </div>
             </form>
@@ -483,55 +484,55 @@ const skipAll = () => {
 
         <!-- Step 4: Work Experience -->
         <div v-if="step === 4">
-            <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">Add your current or most recent role.</p>
+            <p class="mb-4 text-sm text-slate-600 dark:text-gray-400">Add your current or most recent role.</p>
             <form @submit.prevent="submitWork" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <InputLabel for="oh-company" value="Company" />
-                        <TextInput id="oh-company" type="text" class="mt-1 block w-full" v-model="workForm.company" required />
+                        <InputLabel for="oh-company" value="Company" required />
+                        <TextInput id="oh-company" type="text" class="mt-1.5 block w-full" v-model="workForm.company" required />
                         <InputError :message="workForm.errors.company" />
                     </div>
                     <div>
-                        <InputLabel for="oh-work-title" value="Title" />
-                        <TextInput id="oh-work-title" type="text" class="mt-1 block w-full" v-model="workForm.title" required />
+                        <InputLabel for="oh-work-title" value="Title" required />
+                        <TextInput id="oh-work-title" type="text" class="mt-1.5 block w-full" v-model="workForm.title" required />
                         <InputError :message="workForm.errors.title" />
                     </div>
                 </div>
                 <div>
                     <InputLabel for="oh-work-desc" value="Description" />
-                    <textarea id="oh-work-desc" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" v-model="workForm.description" rows="3" />
+                    <textarea id="oh-work-desc" class="ui-input mt-1.5" v-model="workForm.description" rows="3" />
                     <InputError :message="workForm.errors.description" />
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <InputLabel for="oh-work-start" value="Start Date" />
-                        <TextInput id="oh-work-start" type="date" class="mt-1 block w-full" v-model="workForm.start_date" />
+                        <TextInput id="oh-work-start" type="date" class="mt-1.5 block w-full" v-model="workForm.start_date" />
                         <InputError :message="workForm.errors.start_date" />
                     </div>
                     <div>
                         <InputLabel for="oh-work-end" value="End Date" />
-                        <TextInput id="oh-work-end" type="date" class="mt-1 block w-full" v-model="workForm.end_date" :disabled="workForm.is_current" />
+                        <TextInput id="oh-work-end" type="date" class="mt-1.5 block w-full" v-model="workForm.end_date" :disabled="workForm.is_current" />
                         <InputError :message="workForm.errors.end_date" />
                     </div>
                 </div>
                 <label class="flex items-center gap-2">
-                    <input type="checkbox" v-model="workForm.is_current" class="rounded border-gray-300 dark:border-gray-600 text-indigo-600 shadow-sm focus:ring-indigo-500" />
-                    <span class="text-sm text-gray-700 dark:text-gray-300">I currently work here</span>
+                    <Checkbox v-model:checked="workForm.is_current" />
+                    <span class="text-sm text-slate-700 dark:text-gray-300">I currently work here</span>
                 </label>
                 <div class="flex items-center justify-between pt-2">
-                    <button type="button" @click="skipWork" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Skip this step</button>
+                    <button type="button" @click="skipWork" class="text-sm text-slate-500 hover:text-slate-700 dark:text-gray-400 dark:hover:text-gray-300">Skip this step</button>
                     <PrimaryButton :disabled="workForm.processing">Save &amp; Continue</PrimaryButton>
                 </div>
             </form>
         </div>
 
         <!-- Step 5: Done -->
-        <div v-if="step === 5" class="text-center py-8">
-            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-3xl">
+        <div v-if="step === 5" class="py-8 text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 text-3xl text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
                 &#10003;
             </div>
-            <h3 class="mt-4 text-xl font-bold text-gray-900 dark:text-gray-100">You're all set!</h3>
-            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-gray-100">You're all set!</h3>
+            <p class="mt-2 text-sm text-slate-500 dark:text-gray-400">
                 Your profile is ready. We'll use this information to find the best career matches for you.
             </p>
             <div class="mt-8">

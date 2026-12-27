@@ -46,9 +46,9 @@ const submit = () => {
         <Head title="Reset password" />
 
         <div class="mb-8">
-            <p class="eyebrow">Password reset</p>
-            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Choose a new password</h1>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <p class="eyebrow dark:text-indigo-400">Password reset</p>
+            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-gray-100">Choose a new password</h1>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-gray-400">
                 Enter your new password below to regain access to your account.
             </p>
         </div>
